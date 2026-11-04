@@ -43,7 +43,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .guest{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:40px;line-height:1.15;color:var(--green);margin:6px 0 18px;overflow-wrap:anywhere}
 .lead{font-size:20px;margin:0 auto;max-width:340px}
 .fam{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:25px;color:var(--gold);margin-top:6px}
-.photo{width:78%;aspect-ratio:3/4;margin:34px auto 0;border-radius:999px 999px 14px 14px;border:2px solid var(--gold2);padding:7px}
+.photos{display:flex;gap:12px;justify-content:center;align-items:flex-start;margin-top:34px}
+.photo{flex:1 1 0;max-width:78%;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;border:2px solid var(--gold2);padding:6px}
+.photo:nth-child(2){margin-top:34px}
 .photo img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 8px 8px;display:block}
 
 /* countdown */
@@ -130,7 +132,7 @@ body.hosting .wrap{padding-bottom:110px}
     <div class="rule"></div>
     <p class="lead" data-i="joy"></p>
     <div class="fam" id="fam"></div>
-    <div class="photo" id="photo" hidden><img id="photoImg" alt=""></div>
+    <div class="photos" id="photos" hidden></div>
   </section>
 
   <section class="cdw">
@@ -167,7 +169,7 @@ var CFG = {
   iso: "2026-11-29T18:00:00+05:00",
   family: "Eshmurodovlar hamda Ochilovlar oilasi",
   mapQuery: "ISTIQLOL to‘yxonasi Qiziltepa tumani Navoiy",
-  photo: "",            // masalan: "photo.jpg" (rasmni index.html yoniga yuklang)
+  photos: ["photo1.jpg", "photo2.jpg"], // rasmlarni index.html yoniga shu nomlar bilan yuklang (1 ta bo‘lsa ham bo‘ladi)
   music: "music.mp3"    // faylni index.html yoniga yuklang (bo‘sh qoldirsangiz, musiqa o‘chadi)
 };
 var T = {
@@ -197,7 +199,7 @@ var T = {
   ry:"Спасибо за приглашение, обязательно приду!",rn:"Спасибо за приглашение, к сожалению, не смогу."}
 };
 var $ = function(id){return document.getElementById(id)};
-var lang = (function(){var n=(navigator.language||"uz").slice(0,2);return T[n]?n:"uz"})();
+var lang = "uz"; // sahifa doim o‘zbek tilida ochiladi
 var guestName = "";
 
 function hashName(){
@@ -239,7 +241,12 @@ setInterval(tick,1000);
 
 // Xarita, qo‘ng‘iroq, rasm, musiqa
 $("map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.mapQuery);
-if(CFG.photo){$("photo").hidden=false;$("photoImg").src=CFG.photo}
+(CFG.photos||[]).forEach(function(src){
+  var w=document.createElement("div"); w.className="photo";
+  var im=document.createElement("img"); im.alt="";
+  im.onload=function(){$("photos").hidden=false}; im.onerror=function(){w.remove()};
+  im.src=src; w.appendChild(im); $("photos").appendChild(w);
+});
 var au=$("aud"), mb=$("music");
 function setMusic(on){ mb.setAttribute("aria-pressed",on); mb.textContent="♪"; mb.style.background=on?"var(--green)":""; mb.style.color=on?"var(--ivory)":""; }
 function playMusic(){ if(!CFG.music) return; var p=au.play(); if(p&&p.then){p.then(function(){setMusic(true)}).catch(function(){setMusic(false)})} else setMusic(true); }
