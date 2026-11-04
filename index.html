@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Azizbek va Anora — nikoh oqshomi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,15 +44,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .guest{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:40px;line-height:1.15;color:var(--green);margin:6px 0 18px;overflow-wrap:anywhere}
 .lead{font-size:20px;margin:0 auto;max-width:340px}
 .fam{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:25px;color:var(--gold);margin-top:6px}
-.photos{display:flex;gap:12px;justify-content:center;align-items:flex-start;margin-top:34px}
-.photo{flex:1 1 0;max-width:78%;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;border:2px solid var(--gold2);padding:6px}
-.photo:nth-child(2){margin-top:34px}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 8px 8px;display:block}
+/* galereya: ravoq + uzuk medalyoni */
+.gal{padding-top:30px}
+.frame{position:relative;width:74%;margin:0 auto 58px}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;border:1.5px solid var(--gold);padding:9px;background:var(--ivory)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:35% 40%;border-radius:999px 999px 10px 10px;display:block;border:1.5px solid var(--gold2)}
+.medal{position:absolute;right:-17%;bottom:-9%;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--ivory);box-shadow:0 0 0 1.5px var(--gold),0 12px 26px rgba(0,0,0,.28);transform:rotate(-5deg)}
+.medal img{width:100%;height:100%;object-fit:cover;display:block}
+.spark{position:absolute;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.s1{left:-9%;top:26%}.s2{left:-4%;top:34%;width:6px;height:6px}.s3{right:-6%;top:12%;width:8px;height:8px}
+.quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:32px;line-height:1.2;color:var(--gold);margin:0}
 
 /* countdown */
-.cdw{background:var(--blush)}
+.cdw{color:var(--ivory);background-color:#1f3a32;background-image:linear-gradient(rgba(23,44,37,.78),rgba(23,44,37,.88)),var(--rose,none);background-size:cover;background-position:center}
+.cdw h2{color:var(--ivory)}
 .cd{display:flex;justify-content:center;gap:10px}
-.cd div{width:76px;height:76px;border-radius:50%;border:1.5px solid var(--gold);background:var(--ivory);display:flex;flex-direction:column;justify-content:center}
+.cd div{width:76px;height:76px;border-radius:50%;border:1.5px solid var(--gold2);background:rgba(251,246,238,.95);color:var(--ink);display:flex;flex-direction:column;justify-content:center}
 .cd b{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1;color:var(--green)}
 .cd span{font-size:12px;color:var(--muted);margin-top:3px}
 
@@ -132,7 +140,15 @@ body.hosting .wrap{padding-bottom:110px}
     <div class="rule"></div>
     <p class="lead" data-i="joy"></p>
     <div class="fam" id="fam"></div>
-    <div class="photos" id="photos" hidden></div>
+  </section>
+
+  <section class="gal" id="gal">
+    <div class="frame">
+      <div class="arch"><img id="imgCouple" alt=""></div>
+      <div class="medal" id="medal"><img id="imgRings" alt=""></div>
+      <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+    </div>
+    <p class="quote" data-i="quote"></p>
   </section>
 
   <section class="cdw">
@@ -169,12 +185,14 @@ var CFG = {
   iso: "2026-11-29T18:00:00+05:00",
   family: "Eshmurodovlar hamda Ochilovlar oilasi",
   mapQuery: "ISTIQLOL to‘yxonasi Qiziltepa tumani Navoiy",
-  photos: ["photo1.jpg", "photo2.jpg"], // rasmlarni index.html yoniga shu nomlar bilan yuklang (1 ta bo‘lsa ham bo‘ladi)
+  couple: "couple.jpg",   // ravoq ichidagi rasm
+  rings: "rings.jpg",     // kichik dumaloq rasm (uzuklar)
+  roses: "roses.jpg",     // sanoq bo‘limining foni (atirgullar)
   music: "music.mp3"    // faylni index.html yoniga yuklang (bo‘sh qoldirsangiz, musiqa o‘chadi)
 };
 var T = {
  uz:{title:"Nikoh oqshomi",tap:"Ochish uchun bosing",scroll:"pastga suring",dear:"Hurmatli",
-  invite:"Sizni {g} va {b} nikoh oqshomiga lutfan taklif qilamiz.",joy:"Quvonchimizga sherik bo‘lishingizni so‘raymiz.",
+  invite:"Sizni {g} va {b} nikoh oqshomiga lutfan taklif qilamiz.",joy:"Quvonchimizga sherik bo‘lishingizni so‘raymiz.",quote:"Ikki qalb, bitta taqdir",
   cdTitle:"To‘ygacha qoldi",u:["kun","soat","daqiqa","soniya"],cdOn:"Oqshom boshlandi!",
   detTitle:"Sana va manzil",kDate:"Sana",kTime:"Boshlanishi",kPlace:"Manzil",
   date:"29-noyabr, 2026",wd:"yakshanba",time:"18:00",venue:"«ISTIQLOL» to‘yxonasi",addr:"Qiziltepa tumani",
@@ -182,7 +200,7 @@ var T = {
   thanks:"Sizni kutib qolamiz!",from:"Hurmat bilan,",guest:"Aziz mehmon",
   ry:"Taklifnoma uchun rahmat, albatta kelaman!",rn:"Taklifnoma uchun rahmat, afsuski kela olmayman."},
  en:{title:"Wedding evening",tap:"Tap to open",scroll:"scroll down",dear:"Dear",
-  invite:"We warmly invite you to the wedding evening of {g} and {b}.",joy:"We would be honored to share our joy with you.",
+  invite:"We warmly invite you to the wedding evening of {g} and {b}.",joy:"We would be honored to share our joy with you.",quote:"Two hearts, one destiny",
   cdTitle:"Time until the wedding",u:["days","hours","min","sec"],cdOn:"The evening has begun!",
   detTitle:"Date and place",kDate:"Date",kTime:"Starts at",kPlace:"Venue",
   date:"29 November 2026",wd:"Sunday",time:"6:00 PM",venue:"“ISTIQLOL” wedding hall",addr:"Qiziltepa district",
@@ -190,7 +208,7 @@ var T = {
   thanks:"We look forward to seeing you!",from:"With love,",guest:"Dear guest",
   ry:"Thank you for the invitation, I will definitely come!",rn:"Thank you for the invitation, unfortunately I can’t come."},
  ru:{title:"Свадебный вечер",tap:"Нажмите, чтобы открыть",scroll:"листайте вниз",dear:"Уважаемый(ая)",
-  invite:"Приглашаем Вас на свадебный вечер {g} и {b}.",joy:"Будем счастливы разделить с Вами нашу радость.",
+  invite:"Приглашаем Вас на свадебный вечер {g} и {b}.",joy:"Будем счастливы разделить с Вами нашу радость.",quote:"Два сердца, одна судьба",
   cdTitle:"До свадьбы осталось",u:["дн.","час.","мин.","сек."],cdOn:"Вечер начался!",
   detTitle:"Дата и место",kDate:"Дата",kTime:"Начало",kPlace:"Место",
   date:"29 ноября 2026",wd:"воскресенье",time:"18:00",venue:"Банкетный зал «ISTIQLOL»",addr:"Кизилтепинский район",
@@ -241,12 +259,9 @@ setInterval(tick,1000);
 
 // Xarita, qo‘ng‘iroq, rasm, musiqa
 $("map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.mapQuery);
-(CFG.photos||[]).forEach(function(src){
-  var w=document.createElement("div"); w.className="photo";
-  var im=document.createElement("img"); im.alt="";
-  im.onload=function(){$("photos").hidden=false}; im.onerror=function(){w.remove()};
-  im.src=src; w.appendChild(im); $("photos").appendChild(w);
-});
+var ci=$("imgCouple"); ci.onerror=function(){$("gal").hidden=true}; ci.src=CFG.couple;
+var ri=$("imgRings"); ri.onerror=function(){$("medal").hidden=true}; ri.src=CFG.rings;
+if(CFG.roses) document.documentElement.style.setProperty("--rose","url('"+CFG.roses+"')");
 var au=$("aud"), mb=$("music");
 function setMusic(on){ mb.setAttribute("aria-pressed",on); mb.textContent="♪"; mb.style.background=on?"var(--green)":""; mb.style.color=on?"var(--ivory)":""; }
 function playMusic(){ if(!CFG.music) return; var p=au.play(); if(p&&p.then){p.then(function(){setMusic(true)}).catch(function(){setMusic(false)})} else setMusic(true); }
