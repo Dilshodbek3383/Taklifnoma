@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikoh oqshomi taklifnomasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6efe4;--card:#fffaf1;--ink:#3b2f25;--gold:#a9803a;--muted:#7a6a58;--line:#d9c49a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1712;--card:#262019;--ink:#f1e6d3;--gold:#d4aa5a;--muted:#b3a38c;--line:#5a4a2c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1712;--card:#262019;--ink:#f1e6d3;--gold:#d4aa5a;--muted:#b3a38c;--line:#5a4a2c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:20px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+.panel{width:100%;max-width:520px;margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
+.panel input{flex:1 1 200px;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.panel button{font:inherit;padding:10px 16px;border:0;border-radius:10px;background:var(--gold);color:#fff;cursor:pointer}
+.panel small{flex-basis:100%;color:var(--muted);font-size:15px}
+.card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 28px;text-align:center;position:relative;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:12px;pointer-events:none}
+.orn{color:var(--gold);letter-spacing:.4em;font-size:18px}
+.title{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;font-size:32px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:8px 0 18px;line-height:1.2}
+.guest{font-size:26px;font-weight:600;margin:4px 0 14px;word-break:break-word}
+.names{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;font-size:40px;color:var(--gold);margin:12px 0 14px;line-height:1.25}
+.names span{display:block;font-size:22px;font-weight:500;font-style:italic;color:var(--muted)}
+.info{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.info div{margin:4px 0}
+.lbl{color:var(--muted);font-size:16px;text-transform:uppercase;letter-spacing:.12em}
+.foot{margin-top:18px;color:var(--muted);font-style:italic}
+.cd{display:flex;justify-content:center;gap:10px;margin:18px 0 6px}
+.cd div{min-width:62px;border:1px solid var(--line);border-radius:10px;padding:6px 4px}
+.cd b{display:block;font-size:26px;color:var(--gold)}
+.cd span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.btn{display:block;font:inherit;text-decoration:none;text-align:center;padding:11px 16px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--gold);color:#fff}
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <input id="nm" type="text" placeholder="Mehmon ismini kiriting" autocomplete="off">
+  <button id="cp" type="button">Ssilkani nusxalash</button>
+  <small id="lnk">Ism kiriting – taklifnoma darhol tayyor bo‘ladi, ssilka esa shu mehmon uchun alohida yaratiladi.</small>
+</div>
+
+<div class="card">
+  <div class="orn">✦ ✦ ✦</div>
+  <div class="title">Taklifnoma</div>
+  <div>Hurmatli</div>
+  <div class="guest" id="g">…</div>
+  <div>Sizni</div>
+  <div class="names" id="n"></div>
+  <div>nikoh oqshomiga lutfan taklif qilamiz.</div>
+  <div class="info">
+    <div><span class="lbl">Sana</span><br><b id="d"></b></div>
+    <div><span class="lbl">Vaqt</span><br><b id="t"></b></div>
+    <div><span class="lbl">Manzil</span><br><b id="p"></b></div>
+  </div>
+  <div class="cd" id="cd"></div>
+  <div class="acts">
+    <a class="btn" id="map" href="#" target="_blank" rel="noopener">📍 Xaritada ko‘rish</a>
+    <button class="btn main" id="yes" type="button">Albatta kelaman ✓</button>
+    <button class="btn" id="no" type="button">Afsuski, kela olmayman</button>
+  </div>
+  <div class="foot" id="f"></div>
+  <div class="foot" id="fam" style="margin-top:6px"></div>
+  <div class="orn" style="margin-top:14px">✦ ✦ ✦</div>
+</div>
+
+<script>
+// ====== SHU YERNI O‘ZGARTIRING ======
+var CFG = {
+  groom: "Azizbek",
+  bride: "Anora",
+  date: "2026-yil 29-noyabr, yakshanba",
+  time: "18:00",
+  place: "Qiziltepa tumani, “ISTIQLOL” to‘yxonasi",
+  foot: "Sizning tashrifingiz biz uchun katta sharaf!",
+  family: "Eshmurodovlar hamda Ochilovlar oilasi",
+  iso: "2026-11-29T18:00:00+05:00",   // sanoq uchun aniq sana va vaqt
+  mapQuery: "ISTIQLOL to‘yxonasi Qiziltepa tumani Navoiy", // xaritada qidiriladigan manzil
+  tg: "username"                       // sizning Telegram username’ingiz (@ belgisiz)
+};
+// ====================================
+var $ = function(id){return document.getElementById(id)};
+$("n").innerHTML = "";
+var a = document.createElement("span"); a.textContent = CFG.groom;
+var amp = document.createElement("span"); amp.textContent = "va";
+var b = document.createElement("span"); b.textContent = CFG.bride;
+$("n").appendChild(a); $("n").appendChild(amp); $("n").appendChild(b);
+$("d").textContent = CFG.date; $("t").textContent = CFG.time; $("p").textContent = CFG.place; $("f").textContent = CFG.foot;
+
+function nameFromHash(){
+  var h = location.hash.replace(/^#/,"");
+  try{ h = decodeURIComponent(h) }catch(e){}
+  return h.replace(/[-_+]+/g," ").trim();
+}
+function slug(s){
+  return s.replace(/[ʻʼ’'`]/g,"").trim().replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+function render(name){ $("g").textContent = name ? name + "!" : "…"; }
+function baseUrl(){ return location.href.split("#")[0]; }
+
+var hn = nameFromHash();
+if (hn) { // mehmon rejimi: faqat taklifnoma
+  $("panel").style.display = "none";
+  render(hn);
+} else { // tashkilotchi rejimi
+  $("nm").addEventListener("input", function(){
+    var v = $("nm").value.trim();
+    render(v);
+    var s = slug(v);
+    $("lnk").textContent = s ? baseUrl() + "#" + s : "Ism kiriting – taklifnoma darhol tayyor bo‘ladi.";
+  });
+  $("cp").addEventListener("click", function(){
+    var s = slug($("nm").value);
+    if(!s) return;
+    var url = baseUrl() + "#" + s;
+    try{ navigator.clipboard.writeText(url); $("cp").textContent = "Nusxalandi ✓"; setTimeout(function(){$("cp").textContent="Ssilkani nusxalash"},1500) }catch(e){}
+  });
+}
+// Xarita
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CFG.mapQuery);
+// Teskari sanoq
+function tick(){
+  var ms = new Date(CFG.iso).getTime() - Date.now();
+  var box = $("cd");
+  if (isNaN(ms)) { box.style.display = "none"; return; }
+  if (ms <= 0) { box.textContent = "Oqshom boshlandi!"; return; }
+  var s = Math.floor(ms/1000), dd = Math.floor(s/86400), hh = Math.floor(s%86400/3600), mm = Math.floor(s%3600/60), ss = s%60;
+  box.innerHTML = "";
+  [[dd,"kun"],[hh,"soat"],[mm,"daqiqa"],[ss,"soniya"]].forEach(function(x){
+    var c = document.createElement("div"), n = document.createElement("b"), l = document.createElement("span");
+    n.textContent = x[0]; l.textContent = x[1]; c.appendChild(n); c.appendChild(l); box.appendChild(c);
+  });
+}
+tick(); setInterval(tick, 1000);
+// Kelaman / kela olmayman — Telegramga tayyor xabar
+function rsvp(ok){
+  var who = $("g").textContent.replace(/!$/,"").replace("…","").trim();
+  var msg = (who ? who + ": " : "") + (ok ? "Taklifnoma uchun rahmat, albatta kelaman!" : "Taklifnoma uchun rahmat, afsuski kela olmayman.");
+  window.open("https://t.me/" + CFG.tg + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+}
+$("fam").textContent = "Hurmat bilan, " + CFG.family;
+if (CFG.tg === "username") { $("yes").style.display = "none"; $("no").style.display = "none"; }
+$("yes").addEventListener("click", function(){ rsvp(true) });
+$("no").addEventListener("click", function(){ rsvp(false) });
+window.addEventListener("hashchange", function(){ var n = nameFromHash(); if(n){ $("panel").style.display="none"; render(n);} });
+</script>
+</body>
+</html>
