@@ -3,150 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nikoh oqshomi taklifnomasi</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<title>Azizbek va Anora — nikoh oqshomi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f6efe4;--card:#fffaf1;--ink:#3b2f25;--gold:#a9803a;--muted:#7a6a58;--line:#d9c49a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1712;--card:#262019;--ink:#f1e6d3;--gold:#d4aa5a;--muted:#b3a38c;--line:#5a4a2c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1712;--card:#262019;--ink:#f1e6d3;--gold:#d4aa5a;--muted:#b3a38c;--line:#5a4a2c;color-scheme:dark}
+:root{--green:#1f3a32;--green2:#31574b;--ivory:#fbf6ee;--blush:#f3e2da;--gold:#b08d4a;--gold2:#d8b977;--ink:#2a2420;--muted:#7a6d62;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:20px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
-.panel{width:100%;max-width:520px;margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
-.panel input{flex:1 1 200px;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.panel button{font:inherit;padding:10px 16px;border:0;border-radius:10px;background:var(--gold);color:#fff;cursor:pointer}
-.panel small{flex-basis:100%;color:var(--muted);font-size:15px}
-.card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 28px;text-align:center;position:relative;box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.card::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:12px;pointer-events:none}
-.orn{color:var(--gold);letter-spacing:.4em;font-size:18px}
-.title{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;font-size:32px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:8px 0 18px;line-height:1.2}
-.guest{font-size:26px;font-weight:600;margin:4px 0 14px;word-break:break-word}
-.names{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;font-size:40px;color:var(--gold);margin:12px 0 14px;line-height:1.25}
-.names span{display:block;font-size:22px;font-weight:500;font-style:italic;color:var(--muted)}
-.info{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-.info div{margin:4px 0}
-.lbl{color:var(--muted);font-size:16px;text-transform:uppercase;letter-spacing:.12em}
-.foot{margin-top:18px;color:var(--muted);font-style:italic}
-.cd{display:flex;justify-content:center;gap:10px;margin:18px 0 6px}
-.cd div{min-width:62px;border:1px solid var(--line);border-radius:10px;padding:6px 4px}
-.cd b{display:block;font-size:26px;color:var(--gold)}
-.cd span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-.btn{display:block;font:inherit;text-decoration:none;text-align:center;padding:11px 16px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
-.btn.main{background:var(--gold);color:#fff}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e6dccb;color:var(--ink);font-family:Jost,system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:480px;margin:0 auto;background:var(--ivory);box-shadow:0 0 50px rgba(0,0,0,.18);overflow:hidden}
+.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+section{padding:76px 28px;text-align:center;position:relative}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;line-height:1.15;margin:0 0 22px;color:var(--green)}
+.rule{width:96px;height:1px;background:var(--gold);margin:22px auto;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;max-width:480px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;z-index:20;pointer-events:none}
+.bar>*{pointer-events:auto}
+.lang{display:flex;gap:2px;background:rgba(251,246,238,.92);border:1px solid var(--gold2);border-radius:999px;padding:3px;margin-left:auto}
+.lang button{font:500 13px Jost,sans-serif;border:0;background:transparent;color:var(--green);padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--green);color:var(--ivory)}
+.music{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold2);background:rgba(251,246,238,.92);color:var(--green);font-size:18px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;background:radial-gradient(120% 80% at 50% 0%,var(--green2),var(--green) 70%);color:var(--ivory);display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:90px}
+.hero svg{position:absolute;inset:0;margin:auto;width:86%;height:86%;max-height:760px;pointer-events:none}
+.hero .t{font-size:20px;letter-spacing:.04em;color:var(--gold2);margin-bottom:18px;position:relative}
+.names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(54px,17vw,82px);line-height:.98;position:relative}
+.names i{display:block;font-weight:500;font-size:.42em;color:var(--gold2);margin:4px 0}
+.hero .dt{margin-top:26px;font-size:19px;color:#efe3cc;position:relative}
+.hint{position:absolute;bottom:26px;left:0;right:0;font-size:14px;color:#cdbf9f;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}html{scroll-behavior:auto}}
+
+/* invite */
+.guest{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:40px;line-height:1.15;color:var(--green);margin:6px 0 18px;overflow-wrap:anywhere}
+.lead{font-size:20px;margin:0 auto;max-width:340px}
+.fam{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:25px;color:var(--gold);margin-top:6px}
+.photo{width:78%;aspect-ratio:3/4;margin:34px auto 0;border-radius:999px 999px 14px 14px;border:2px solid var(--gold2);padding:7px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 8px 8px;display:block}
+
+/* countdown */
+.cdw{background:var(--blush)}
+.cd{display:flex;justify-content:center;gap:10px}
+.cd div{width:76px;height:76px;border-radius:50%;border:1.5px solid var(--gold);background:var(--ivory);display:flex;flex-direction:column;justify-content:center}
+.cd b{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1;color:var(--green)}
+.cd span{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* details */
+.det .row{margin:0}
+.det .k{color:var(--muted);font-size:15px}
+.det .v{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:28px;line-height:1.25;color:var(--green)}
+.det .v small{display:block;font:400 17px Jost,sans-serif;color:var(--ink);margin-top:2px}
+.btn{display:block;width:100%;max-width:300px;margin:12px auto 0;font:500 16px Jost,sans-serif;text-align:center;text-decoration:none;padding:13px 18px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.btn.fill{background:var(--green);color:var(--ivory)}
+
+.thx{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:32px;color:var(--gold);margin-top:46px;line-height:1.2}
+
+/* envelope */
+body.locked{overflow:hidden}
+.env{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,var(--green2),var(--green) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;cursor:pointer;transition:opacity .9s ease;color:var(--ivory)}
+.env.done{opacity:0;pointer-events:none}
+.envbox{position:relative;width:min(80vw,350px);aspect-ratio:3/2;perspective:1000px}
+.envbox>*{position:absolute}
+.eback{inset:0;background:#e9dcc0;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.letter{left:6%;right:6%;top:7%;bottom:5%;background:var(--ivory);border:1px solid var(--gold2);border-radius:4px;display:flex;align-items:center;justify-content:center;z-index:2;transition:transform 1s ease .55s;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(22px,7vw,30px);color:var(--green);text-align:center;line-height:1.1}
+.letter i{display:block;font-weight:500;color:var(--gold);font-size:.7em}
+.pocket{inset:0;background:#dcc9a0;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);z-index:3;border-radius:6px}
+.flap{left:0;top:0;width:100%;height:58%;background:#cfb98a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;z-index:4;transition:transform .7s ease,z-index 0s .35s}
+.seal{left:50%;top:58%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8cf93,var(--gold));color:#2a2012;display:flex;align-items:center;justify-content:center;z-index:5;font:700 17px "Cormorant Garamond",Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-58%) scale(1.06)}
+.envto{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.2;text-align:center;padding:0 24px;overflow-wrap:anywhere}
+.envtap{font-size:15px;color:var(--gold2);animation:bob 2.4s ease-in-out infinite}
+.env.open .envtap,.env.open .envto{opacity:0;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.envtap{animation:none}.letter,.flap{transition:none}}
+
+/* host bar */
+.host{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--gold);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.host input{flex:1 1 180px;max-width:300px;font:16px Jost,sans-serif;padding:10px 12px;border:1px solid #cdbf9f;border-radius:10px}
+.host button{font:500 15px Jost,sans-serif;padding:10px 14px;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer}
+.host small{flex-basis:100%;text-align:center;color:var(--muted);font-size:12px;word-break:break-all}
+body.hosting .wrap{padding-bottom:110px}
 </style>
 </head>
-<body>
-<div class="panel" id="panel">
+<body class="locked">
+<div class="env" id="env" role="button" tabindex="0" aria-label="Open invitation">
+  <div class="envbox">
+    <div class="eback"></div>
+    <div class="letter" id="letterTxt"></div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal" id="sealTxt"></div>
+  </div>
+  <div class="envto" id="envTo"></div>
+  <div class="envtap" data-i="tap"></div>
+</div>
+<div class="bar">
+  <button class="music" id="music" type="button" aria-label="Musiqa" hidden>♪</button>
+  <div class="lang" id="lang">
+    <button type="button" data-l="uz">UZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <svg viewBox="0 0 400 700" fill="none" stroke="#d8b977" stroke-width="1.2" opacity=".55" aria-hidden="true">
+      <path d="M40 690V250C40 120 120 30 200 30s160 90 160 220v440"/>
+      <path d="M58 690V252C58 132 128 52 200 52s142 80 142 200v438"/>
+      <path d="M200 8l5 8-5 8-5-8z" fill="#d8b977" stroke="none"/>
+    </svg>
+    <div class="t" data-i="title"></div>
+    <div class="names"><span id="gn"></span><i>&amp;</i><span id="bn"></span></div>
+    <div class="dt" id="heroDate"></div>
+    <div class="hint" data-i="scroll"></div>
+  </section>
+
+  <section>
+    <div data-i="dear" class="serif" style="font-size:24px;color:var(--gold)"></div>
+    <div class="guest" id="guest"></div>
+    <p class="lead" id="invite"></p>
+    <div class="rule"></div>
+    <p class="lead" data-i="joy"></p>
+    <div class="fam" id="fam"></div>
+    <div class="photo" id="photo" hidden><img id="photoImg" alt=""></div>
+  </section>
+
+  <section class="cdw">
+    <h2 data-i="cdTitle"></h2>
+    <div class="cd" id="cd"></div>
+  </section>
+
+  <section class="det">
+    <h2 data-i="detTitle"></h2>
+    <p class="row"><span class="k" data-i="kDate"></span><br><span class="v" id="vDate"></span></p>
+    <div class="rule"></div>
+    <p class="row"><span class="k" data-i="kTime"></span><br><span class="v" id="vTime"></span></p>
+    <div class="rule"></div>
+    <p class="row"><span class="k" data-i="kPlace"></span><br><span class="v" id="vPlace"></span></p>
+    <a class="btn fill" id="map" target="_blank" rel="noopener" data-i="map"></a>
+    <button class="btn" id="cal" type="button" data-i="cal"></button>
+    <div class="thx" data-i="thanks"></div>
+  </section>
+
+</main>
+
+<div class="host" id="host" hidden>
   <input id="nm" type="text" placeholder="Mehmon ismini kiriting" autocomplete="off">
   <button id="cp" type="button">Ssilkani nusxalash</button>
-  <small id="lnk">Ism kiriting – taklifnoma darhol tayyor bo‘ladi, ssilka esa shu mehmon uchun alohida yaratiladi.</small>
+  <small id="lnk"></small>
 </div>
-
-<div class="card">
-  <div class="orn">✦ ✦ ✦</div>
-  <div class="title">Taklifnoma</div>
-  <div>Hurmatli</div>
-  <div class="guest" id="g">…</div>
-  <div>Sizni</div>
-  <div class="names" id="n"></div>
-  <div>nikoh oqshomiga lutfan taklif qilamiz.</div>
-  <div class="info">
-    <div><span class="lbl">Sana</span><br><b id="d"></b></div>
-    <div><span class="lbl">Vaqt</span><br><b id="t"></b></div>
-    <div><span class="lbl">Manzil</span><br><b id="p"></b></div>
-  </div>
-  <div class="cd" id="cd"></div>
-  <div class="acts">
-    <a class="btn" id="map" href="#" target="_blank" rel="noopener">📍 Xaritada ko‘rish</a>
-    <button class="btn main" id="yes" type="button">Albatta kelaman ✓</button>
-    <button class="btn" id="no" type="button">Afsuski, kela olmayman</button>
-  </div>
-  <div class="foot" id="f"></div>
-  <div class="foot" id="fam" style="margin-top:6px"></div>
-  <div class="orn" style="margin-top:14px">✦ ✦ ✦</div>
-</div>
+<audio id="aud" loop preload="none"></audio>
 
 <script>
-// ====== SHU YERNI O‘ZGARTIRING ======
+// ============ SHU YERNI O‘ZGARTIRING ============
 var CFG = {
   groom: "Azizbek",
   bride: "Anora",
-  date: "2026-yil 29-noyabr, yakshanba",
-  time: "18:00",
-  place: "Qiziltepa tumani, “ISTIQLOL” to‘yxonasi",
-  foot: "Sizning tashrifingiz biz uchun katta sharaf!",
+  iso: "2026-11-29T18:00:00+05:00",
   family: "Eshmurodovlar hamda Ochilovlar oilasi",
-  iso: "2026-11-29T18:00:00+05:00",   // sanoq uchun aniq sana va vaqt
-  mapQuery: "ISTIQLOL to‘yxonasi Qiziltepa tumani Navoiy", // xaritada qidiriladigan manzil
-  tg: "username"                       // sizning Telegram username’ingiz (@ belgisiz)
+  mapQuery: "ISTIQLOL to‘yxonasi Qiziltepa tumani Navoiy",
+  photo: "",            // masalan: "photo.jpg" (rasmni index.html yoniga yuklang)
+  music: "music.mp3"    // faylni index.html yoniga yuklang (bo‘sh qoldirsangiz, musiqa o‘chadi)
 };
-// ====================================
+var T = {
+ uz:{title:"Nikoh oqshomi",tap:"Ochish uchun bosing",scroll:"pastga suring",dear:"Hurmatli",
+  invite:"Sizni {g} va {b} nikoh oqshomiga lutfan taklif qilamiz.",joy:"Quvonchimizga sherik bo‘lishingizni so‘raymiz.",
+  cdTitle:"To‘ygacha qoldi",u:["kun","soat","daqiqa","soniya"],cdOn:"Oqshom boshlandi!",
+  detTitle:"Sana va manzil",kDate:"Sana",kTime:"Boshlanishi",kPlace:"Manzil",
+  date:"29-noyabr, 2026",wd:"yakshanba",time:"18:00",venue:"«ISTIQLOL» to‘yxonasi",addr:"Qiziltepa tumani",
+  map:"Xaritada ko‘rish",cal:"Kalendarga qo‘shish",rsvpTitle:"Kelasizmi?",yes:"Albatta kelaman",no:"Kela olmayman",call:"Qo‘ng‘iroq qilish",
+  thanks:"Sizni kutib qolamiz!",from:"Hurmat bilan,",guest:"Aziz mehmon",
+  ry:"Taklifnoma uchun rahmat, albatta kelaman!",rn:"Taklifnoma uchun rahmat, afsuski kela olmayman."},
+ en:{title:"Wedding evening",tap:"Tap to open",scroll:"scroll down",dear:"Dear",
+  invite:"We warmly invite you to the wedding evening of {g} and {b}.",joy:"We would be honored to share our joy with you.",
+  cdTitle:"Time until the wedding",u:["days","hours","min","sec"],cdOn:"The evening has begun!",
+  detTitle:"Date and place",kDate:"Date",kTime:"Starts at",kPlace:"Venue",
+  date:"29 November 2026",wd:"Sunday",time:"6:00 PM",venue:"“ISTIQLOL” wedding hall",addr:"Qiziltepa district",
+  map:"Open in maps",cal:"Add to calendar",rsvpTitle:"Will you join us?",yes:"Yes, I’ll be there",no:"Sorry, I can’t come",call:"Call us",
+  thanks:"We look forward to seeing you!",from:"With love,",guest:"Dear guest",
+  ry:"Thank you for the invitation, I will definitely come!",rn:"Thank you for the invitation, unfortunately I can’t come."},
+ ru:{title:"Свадебный вечер",tap:"Нажмите, чтобы открыть",scroll:"листайте вниз",dear:"Уважаемый(ая)",
+  invite:"Приглашаем Вас на свадебный вечер {g} и {b}.",joy:"Будем счастливы разделить с Вами нашу радость.",
+  cdTitle:"До свадьбы осталось",u:["дн.","час.","мин.","сек."],cdOn:"Вечер начался!",
+  detTitle:"Дата и место",kDate:"Дата",kTime:"Начало",kPlace:"Место",
+  date:"29 ноября 2026",wd:"воскресенье",time:"18:00",venue:"Банкетный зал «ISTIQLOL»",addr:"Кизилтепинский район",
+  map:"Открыть на карте",cal:"Добавить в календарь",rsvpTitle:"Вы придёте?",yes:"Да, обязательно приду",no:"К сожалению, не смогу",call:"Позвонить",
+  thanks:"Будем рады видеть Вас!",from:"С уважением,",guest:"Дорогой гость",
+  ry:"Спасибо за приглашение, обязательно приду!",rn:"Спасибо за приглашение, к сожалению, не смогу."}
+};
 var $ = function(id){return document.getElementById(id)};
-$("n").innerHTML = "";
-var a = document.createElement("span"); a.textContent = CFG.groom;
-var amp = document.createElement("span"); amp.textContent = "va";
-var b = document.createElement("span"); b.textContent = CFG.bride;
-$("n").appendChild(a); $("n").appendChild(amp); $("n").appendChild(b);
-$("d").textContent = CFG.date; $("t").textContent = CFG.time; $("p").textContent = CFG.place; $("f").textContent = CFG.foot;
+var lang = (function(){var n=(navigator.language||"uz").slice(0,2);return T[n]?n:"uz"})();
+var guestName = "";
 
-function nameFromHash(){
-  var h = location.hash.replace(/^#/,"");
-  try{ h = decodeURIComponent(h) }catch(e){}
+function hashName(){
+  var h = location.hash.replace(/^#/,""); try{h=decodeURIComponent(h)}catch(e){}
   return h.replace(/[-_+]+/g," ").trim();
 }
-function slug(s){
-  return s.replace(/[ʻʼ’'`]/g,"").trim().replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
-}
-function render(name){ $("g").textContent = name ? name + "!" : "…"; }
-function baseUrl(){ return location.href.split("#")[0]; }
+function slug(s){return s.replace(/[ʻʼ’'`‘]/g,"").trim().replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 
-var hn = nameFromHash();
-if (hn) { // mehmon rejimi: faqat taklifnoma
-  $("panel").style.display = "none";
-  render(hn);
-} else { // tashkilotchi rejimi
-  $("nm").addEventListener("input", function(){
-    var v = $("nm").value.trim();
-    render(v);
-    var s = slug(v);
-    $("lnk").textContent = s ? baseUrl() + "#" + s : "Ism kiriting – taklifnoma darhol tayyor bo‘ladi.";
-  });
-  $("cp").addEventListener("click", function(){
-    var s = slug($("nm").value);
-    if(!s) return;
-    var url = baseUrl() + "#" + s;
-    try{ navigator.clipboard.writeText(url); $("cp").textContent = "Nusxalandi ✓"; setTimeout(function(){$("cp").textContent="Ssilkani nusxalash"},1500) }catch(e){}
-  });
+function render(){
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(function(el){ if(t[el.dataset.i]!==undefined) el.textContent = t[el.dataset.i]; });
+  $("gn").textContent = CFG.groom; $("bn").textContent = CFG.bride;
+  $("fam").textContent = CFG.family;
+  $("heroDate").textContent = t.date + ", " + t.wd;
+  $("guest").textContent = (guestName || t.guest) + "!";
+  $("envTo").textContent = t.dear + " " + (guestName || t.guest);
+  $("letterTxt").textContent = ""; var l1=document.createElement("span"); l1.textContent=CFG.groom; var l2=document.createElement("i"); l2.textContent="&"; var l3=document.createElement("span"); l3.textContent=CFG.bride; var lw=document.createElement("div"); lw.appendChild(l1); lw.appendChild(l2); lw.appendChild(l3); $("letterTxt").appendChild(lw);
+  $("sealTxt").textContent = CFG.groom.charAt(0) + "&" + CFG.bride.charAt(0);
+  $("invite").textContent = t.invite.replace("{g}",CFG.groom).replace("{b}",CFG.bride);
+  $("vDate").textContent = t.date; var d=$("vDate"); var s=document.createElement("small"); s.textContent=t.wd; d.appendChild(s);
+  $("vTime").textContent = t.time;
+  $("vPlace").textContent = t.venue; var a=document.createElement("small"); a.textContent=t.addr; $("vPlace").appendChild(a);
+  document.querySelectorAll("#lang button").forEach(function(b){b.setAttribute("aria-pressed", b.dataset.l===lang)});
+  tick();
 }
-// Xarita
-$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CFG.mapQuery);
+document.querySelectorAll("#lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.dataset.l;render()})});
+
 // Teskari sanoq
 function tick(){
-  var ms = new Date(CFG.iso).getTime() - Date.now();
-  var box = $("cd");
-  if (isNaN(ms)) { box.style.display = "none"; return; }
-  if (ms <= 0) { box.textContent = "Oqshom boshlandi!"; return; }
-  var s = Math.floor(ms/1000), dd = Math.floor(s/86400), hh = Math.floor(s%86400/3600), mm = Math.floor(s%3600/60), ss = s%60;
-  box.innerHTML = "";
-  [[dd,"kun"],[hh,"soat"],[mm,"daqiqa"],[ss,"soniya"]].forEach(function(x){
-    var c = document.createElement("div"), n = document.createElement("b"), l = document.createElement("span");
-    n.textContent = x[0]; l.textContent = x[1]; c.appendChild(n); c.appendChild(l); box.appendChild(c);
-  });
+  var box=$("cd"), t=T[lang], ms=new Date(CFG.iso).getTime()-Date.now();
+  if(isNaN(ms)){box.parentNode.hidden=true;return}
+  if(ms<=0){box.textContent=t.cdOn;return}
+  var s=Math.floor(ms/1000), v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  box.textContent="";
+  v.forEach(function(n,i){var c=document.createElement("div"),b=document.createElement("b"),l=document.createElement("span");b.textContent=n;l.textContent=t.u[i];c.appendChild(b);c.appendChild(l);box.appendChild(c)});
 }
-tick(); setInterval(tick, 1000);
-// Kelaman / kela olmayman — Telegramga tayyor xabar
-function rsvp(ok){
-  var who = $("g").textContent.replace(/!$/,"").replace("…","").trim();
-  var msg = (who ? who + ": " : "") + (ok ? "Taklifnoma uchun rahmat, albatta kelaman!" : "Taklifnoma uchun rahmat, afsuski kela olmayman.");
-  window.open("https://t.me/" + CFG.tg + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+setInterval(tick,1000);
+
+// Xarita, qo‘ng‘iroq, rasm, musiqa
+$("map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.mapQuery);
+if(CFG.photo){$("photo").hidden=false;$("photoImg").src=CFG.photo}
+var au=$("aud"), mb=$("music");
+function setMusic(on){ mb.setAttribute("aria-pressed",on); mb.textContent="♪"; mb.style.background=on?"var(--green)":""; mb.style.color=on?"var(--ivory)":""; }
+function playMusic(){ if(!CFG.music) return; var p=au.play(); if(p&&p.then){p.then(function(){setMusic(true)}).catch(function(){setMusic(false)})} else setMusic(true); }
+if(CFG.music){
+  au.src=CFG.music; mb.hidden=false; setMusic(false);
+  mb.addEventListener("click",function(){ if(au.paused) playMusic(); else {au.pause();setMusic(false)} });
 }
-$("fam").textContent = "Hurmat bilan, " + CFG.family;
-if (CFG.tg === "username") { $("yes").style.display = "none"; $("no").style.display = "none"; }
-$("yes").addEventListener("click", function(){ rsvp(true) });
-$("no").addEventListener("click", function(){ rsvp(false) });
-window.addEventListener("hashchange", function(){ var n = nameFromHash(); if(n){ $("panel").style.display="none"; render(n);} });
+
+// Konvert: bosilganda ochiladi, musiqa boshlanadi
+var env=$("env"), opened=false;
+function openEnv(){
+  if(opened) return; opened=true;
+  env.classList.add("open"); playMusic();
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(function(){ env.classList.add("done"); document.body.classList.remove("locked"); }, reduce?200:1900);
+  setTimeout(function(){ env.hidden=true }, reduce?900:2900);
+}
+env.addEventListener("click",openEnv);
+env.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()} });
+
+// Kalendarga qo‘shish (.ics)
+$("cal").addEventListener("click",function(){
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:20261129T180000","DTEND:20261129T230000",
+   "SUMMARY:"+CFG.groom+" & "+CFG.bride+" nikoh oqshomi","LOCATION:"+T.uz.venue+", "+T.uz.addr,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="nikoh-oqshomi.ics";
+  document.body.appendChild(a);a.click();a.remove();
+});
+
+// Mehmon rejimi / tashkilotchi rejimi
+function mode(){
+  guestName = hashName();
+  if(guestName){ $("host").hidden=true; document.body.classList.remove("hosting"); }
+  else { $("host").hidden=false; document.body.classList.add("hosting"); }
+  render();
+}
+$("nm").addEventListener("input",function(){
+  guestName=$("nm").value.trim(); render();
+  var s=slug(guestName); $("lnk").textContent = s ? location.href.split("#")[0]+"#"+s : "";
+});
+$("cp").addEventListener("click",function(){
+  var s=slug($("nm").value); if(!s) return;
+  var url=location.href.split("#")[0]+"#"+s;
+  try{navigator.clipboard.writeText(url);$("cp").textContent="Nusxalandi ✓";setTimeout(function(){$("cp").textContent="Ssilkani nusxalash"},1500)}catch(e){}
+});
+window.addEventListener("hashchange",mode);
+mode();
 </script>
 </body>
 </html>
