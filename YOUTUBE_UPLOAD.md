@@ -1,27 +1,52 @@
-# Elara Remix: YouTube yuklash rejasi
+# Elara Remix: YouTube yuklash rejasi (umumiy)
 
-Barcha matnlar inglizcha (auditoriya — AQSh). Nusxa olib, YouTube Studio'ga qo'ying.
+3 ta asosiy video + 8 ta Short. Barcha matnlar inglizcha (auditoriya — AQSh).
 
-## Umumiy sozlamalar (har bir video uchun)
+## Videolar ro'yxati
+| # | Asosiy video | Shortlar |
+|---|---|---|
+| 1 | NEON DRIFT — `NEON_DRIFT_ELARA_REMIX_Full.mp4` (2:20) | `NEON_DRIFT_Short_1_First_Drop.mp4`, `NEON_DRIFT_Short_2_Final_Drop.mp4` |
+| 2 | Elara Drifts — `Elara_Drifts_1080p.mp4` (2:33) | `Elara_Drifts_short1.mp4`, `Elara_Drifts_short2.mp4`, `Elara_Drifts_short3.mp4` |
+| 3 | Stars Are Watching — `Elara_Remix_Stars_Are_Watching_Portrait_1080p.mp4` (3:03) | `Stars_Portrait_short1.mp4`, `Stars_Portrait_short2.mp4`, `Stars_Portrait_short3.mp4` |
+
+Hamma fayllarni bitta papkaga (masalan `Desktop\Elara_YouTube`) shu fayl bilan birga qo'ying.
+
+## Umumiy sozlamalar (har bir video va Short uchun)
 - **Audience:** No, it's not made for kids
-- **Altered or synthetic content:** **Yes** (Elara ovozi Suno AI'da yaratilgan)
+- **Altered or synthetic content:** **Yes** (ovoz/musiqa AI yordamida yaratilgan)
 - **Category:** Music
 - **Video language:** English
 - **License:** Standard YouTube License
-- Pullik daromad (monetization) qilinadigan bo'lsa, qo'shiq Suno'ning pullik (Pro/Premier) tarifida yaratilgan bo'lishi kerak. Aks holda Suno qo'shiqlarini tijoriy maqsadda ishlatib bo'lmaydi.
+- **Visibility:** Schedule (quyidagi jadval bo'yicha)
+- Pullik daromad (monetization) uchun qo'shiq Suno'ning pullik (Pro/Premier) tarifida yaratilgan bo'lishi kerak.
 
 ## Joylash jadvali (Toshkent vaqti)
-AQSh tomoshabinlari kechqurun faol bo'ladi. Ular uchun kechki 18:00–21:00 (ET) Toshkentda ertalabki 04:00–07:00 ga to'g'ri keladi. Videoni bugun kechqurun **Schedule** qilib qo'yish qulay.
+Kuniga bitta asosiy video (kechqurun 23:00 = AQSh tushdan keyin) va ertalab 05:00 da bitta Short (AQSh kechqurun).
 
-| Vaqt (Toshkent) | Nima |
+| Sana, vaqt (Toshkent) | Nima |
 |---|---|
-| 19-dekabr, 23:00 | NEON DRIFT (asosiy video) + Short 1 (First Drop) |
-| 20-dekabr, 05:00 | NEON DRIFT Short 2 (Final Drop) |
-| 20-dekabr, 23:00 | Stars Are Watching (Portrait) + Short 1 |
-| 21-dekabr, 05:00 | Portrait Short 2 |
-| 22-dekabr, 05:00 | Portrait Short 3 |
+| 19-dekabr, 23:00 | **NEON DRIFT** (asosiy) |
+| 20-dekabr, 05:00 | NEON DRIFT Short 1 (First Drop) |
+| 20-dekabr, 23:00 | **Elara Drifts** (asosiy) |
+| 21-dekabr, 05:00 | Elara Drifts Short 1 |
+| 21-dekabr, 23:00 | **Stars Are Watching** (asosiy) |
+| 22-dekabr, 05:00 | Stars Portrait Short 1 |
+| 23-dekabr, 05:00 | NEON DRIFT Short 2 (Final Drop) |
+| 24-dekabr, 05:00 | Elara Drifts Short 2 |
+| 25-dekabr, 05:00 | Stars Portrait Short 2 |
+| 26-dekabr, 05:00 | Elara Drifts Short 3 |
+| 27-dekabr, 05:00 | Stars Portrait Short 3 |
 
-Elara Drifts hozircha yuklanmaydi (zaxirada turadi).
+Shortlarni asosiy video chiqqandan keyin qo'ying: shunda Short'dagi **Related video** havolasi ishlaydi.
+
+## Claude uchun ko'rsatma (kompyuterdagi chatda)
+Claude in Chrome orqali yuklaganda shu matnni yuboring:
+```
+Shu papkadagi videolarni YOUTUBE_UPLOAD.md bo'yicha "Elara Remix" YouTube kanalimga yukla.
+Har birini YouTube Studio orqali yukla, nom/tavsif/teglarni fayldan ol, "Altered content" = Yes,
+"Not made for kids", va jadvaldagi sana/vaqtga Schedule qil (Asia/Tashkent).
+Shortlarga Related video sifatida tegishli asosiy videoni tanla.
+```
 
 ---
 
@@ -56,49 +81,17 @@ phonk, drift phonk, neon drift, synthwave, retrowave, outrun, gym phonk, car mus
 | `NEON_DRIFT_Short_1_First_Drop.mp4` | `Wait for the drop 🔥🚗 #phonk #shorts` |
 | `NEON_DRIFT_Short_2_Final_Drop.mp4` | `Neon Drift — final drop 🌃 #driftphonk #shorts` |
 
+Description (ikkalasiga bir xil):
+```
+Full version on the channel ▶ NEON DRIFT - Elara Remix
+#phonk #driftphonk #synthwave #shorts
+```
+
 Har bir Short'da: **Related video** → "NEON DRIFT - Elara Remix" videosini tanlang.
 
 ---
 
-## 2. STARS ARE WATCHING — Portrait visualizer
-**Fayl:** `Elara_Remix_Stars_Are_Watching_Portrait_1080p.mp4`
-
-**Title:**
-```
-Elara - Stars Are Watching (Remix) | Visualizer
-```
-**Description:**
-```
-Elara — Stars Are Watching (Elara Remix), official visualizer.
-
-LYRICS (chorus)
-Stars are watching, I'm still here
-Every heartbeat calls you near
-Even oceans can't divide
-What we're holding deep inside
-
-🎧 Elara Remix — melodic house & emotional remixes
-🔔 Subscribe for new music every week
-
-Vocals created with AI (Suno). Remix and visuals by Elara Remix.
-
-#remix #visualizer #elara
-```
-**Tags:**
-```
-visualizer, melodic house, remix, elara, elara remix, stars are watching, female vocal, ai music, deep house, emotional house
-```
-
-### Portrait — Shorts
-| Fayl | Title |
-|---|---|
-| `Stars_Portrait_short1.mp4` | `She's still waiting under the stars ✨ #remix #shorts` |
-| `Stars_Portrait_short2.mp4` | `Elara — Stars Are Watching 💙 #housemusic #shorts` |
-| `Stars_Portrait_short3.mp4` | `Every heartbeat calls you near 💫 #remix #shorts` |
-
----
-
-## Zaxira: ELARA DRIFTS (phonk)
+## 2. ELARA DRIFTS (phonk)
 **Fayl:** `Elara_Drifts_1080p.mp4`
 
 **Title:**
@@ -155,3 +148,45 @@ Har bir Short'da: **Related video** → asosiy "Elara - Drifts" videosini tanlan
 
 ---
 
+## 3. STARS ARE WATCHING — Portrait visualizer
+**Fayl:** `Elara_Remix_Stars_Are_Watching_Portrait_1080p.mp4`
+
+**Title:**
+```
+Elara - Stars Are Watching (Remix) | Visualizer
+```
+**Description:**
+```
+Elara — Stars Are Watching (Elara Remix), official visualizer.
+
+LYRICS (chorus)
+Stars are watching, I'm still here
+Every heartbeat calls you near
+Even oceans can't divide
+What we're holding deep inside
+
+🎧 Elara Remix — melodic house & emotional remixes
+🔔 Subscribe for new music every week
+
+Vocals created with AI (Suno). Remix and visuals by Elara Remix.
+
+#remix #visualizer #elara
+```
+**Tags:**
+```
+visualizer, melodic house, remix, elara, elara remix, stars are watching, female vocal, ai music, deep house, emotional house
+```
+
+### Portrait — Shorts
+| Fayl | Title |
+|---|---|
+| `Stars_Portrait_short1.mp4` | `She's still waiting under the stars ✨ #remix #shorts` |
+| `Stars_Portrait_short2.mp4` | `Elara — Stars Are Watching 💙 #housemusic #shorts` |
+| `Stars_Portrait_short3.mp4` | `Every heartbeat calls you near 💫 #remix #shorts` |
+
+Description (hammasiga bir xil):
+```
+Full version on the channel ▶ Elara - Stars Are Watching (Remix)
+#remix #melodichouse #elara #shorts
+```
+Har bir Short'da: **Related video** → "Elara - Stars Are Watching" videosini tanlang.
