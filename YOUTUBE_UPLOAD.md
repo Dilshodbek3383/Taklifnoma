@@ -15,14 +15,11 @@ AQSh tomoshabinlari kechqurun faol bo'ladi. Ular uchun kechki 18:00–21:00 (ET)
 
 | Vaqt (Toshkent) | Nima |
 |---|---|
-| 19-dekabr, 23:00 | 1-video: Elara Drifts + Short 1 |
+| 19-dekabr, 23:00 | Elara Drifts (asosiy video) + Short 1 |
 | 20-dekabr, 05:00 | Elara Drifts Short 2 |
-| 20-dekabr, 23:00 | 2-video: Stars Are Watching (Story) + Short 1 |
-| 21-dekabr, 05:00 | Stars Are Watching Story Short 2, Drifts Short 3 |
-| 21-dekabr, 23:00 | 3-video: Stars Are Watching (Portrait) + Short 1 |
-| 22-dekabr, 05:00 | qolgan Shortlar (har kuni bittadan) |
+| 21-dekabr, 05:00 | Elara Drifts Short 3 |
 
-Bir kunda uchta katta videoni ketma-ket qo'yish ularning ko'rishlarini bir-biriga bo'lib yuboradi. Kuniga bitta katta video va 1–2 ta Short qo'yish yaxshiroq ishlaydi.
+Shortlarni bir kunda emas, kuniga bittadan qo'yish ularning ko'rishlarini oshiradi.
 
 ---
 
@@ -80,75 +77,3 @@ Full version on the channel ▶ Elara - Drifts (Phonk Remix)
 #phonk #driftphonk #elara #shorts
 ```
 Har bir Short'da: **Related video** → asosiy "Elara - Drifts" videosini tanlang.
-
----
-
-## 2. STARS ARE WATCHING — Story clip
-**Fayl:** `Elara_Remix_Stars_Are_Watching_Story_1080p.mp4`
-
-**Title:**
-```
-Elara - Stars Are Watching (Remix) | Animated Music Video
-```
-**Description:**
-```
-Two people. One sky. An ocean between them.
-
-Elara waits under the same stars every night, until the stars finally bring them back together.
-
-🎧 Elara Remix — melodic house & emotional remixes
-🔔 Subscribe for new music every week
-
-LYRICS (chorus)
-Stars are watching, I'm still here
-Every heartbeat calls you near
-Even oceans can't divide
-What we're holding deep inside
-
-Vocals created with AI (Suno). Remix, beat and animation by Elara Remix.
-
-#melodichouse #remix #elara
-```
-**Tags:**
-```
-melodic house, deep house remix, emotional remix, love song remix, animated music video, elara, elara remix, stars are watching, long distance love song, female vocal house, night music, chill house
-```
-
-### Story — Shorts
-| Fayl | Title |
-|---|---|
-| `Stars_Story_short1.mp4` | `Stars are watching, I'm still here ✨ #remix #shorts` |
-| `Stars_Story_short2.mp4` | `Even oceans can't divide us 🌊 #lovesong #shorts` |
-| `Stars_Story_short3.mp4` | `Under one sky 💫 #melodichouse #shorts` |
-
----
-
-## 3. STARS ARE WATCHING — Portrait visualizer
-**Fayl:** `Elara_Remix_Stars_Are_Watching_Portrait_1080p.mp4`
-
-**Title:**
-```
-Elara - Stars Are Watching (Remix) | Visualizer
-```
-**Description:**
-```
-Elara — Stars Are Watching (Elara Remix), official visualizer.
-
-🎧 Elara Remix — melodic house & emotional remixes
-🔔 Subscribe for new music every week
-
-Vocals created with AI (Suno). Remix and visuals by Elara Remix.
-
-#remix #visualizer #elara
-```
-**Tags:**
-```
-visualizer, melodic house, remix, elara, elara remix, stars are watching, female vocal, ai music, deep house, emotional house
-```
-
-### Portrait — Shorts
-| Fayl | Title |
-|---|---|
-| `Stars_Portrait_short1.mp4` | `She's still waiting under the stars ✨ #remix #shorts` |
-| `Stars_Portrait_short2.mp4` | `Elara — Stars Are Watching 💙 #housemusic #shorts` |
-| `Stars_Portrait_short3.mp4` | `Every heartbeat calls you near 💫 #remix #shorts` |
