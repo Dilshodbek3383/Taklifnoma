@@ -17,7 +17,10 @@ AQSh tomoshabinlari kechqurun faol bo'ladi. Ular uchun kechki 18:00–21:00 (ET)
 |---|---|
 | 19-dekabr, 23:00 | Elara Drifts (asosiy video) + Short 1 |
 | 20-dekabr, 05:00 | Elara Drifts Short 2 |
+| 20-dekabr, 23:00 | Stars Are Watching (Portrait) + Short 1 |
 | 21-dekabr, 05:00 | Elara Drifts Short 3 |
+| 22-dekabr, 05:00 | Portrait Short 2 |
+| 23-dekabr, 05:00 | Portrait Short 3 |
 
 Shortlarni bir kunda emas, kuniga bittadan qo'yish ularning ko'rishlarini oshiradi.
 
@@ -77,3 +80,41 @@ Full version on the channel ▶ Elara - Drifts (Phonk Remix)
 #phonk #driftphonk #elara #shorts
 ```
 Har bir Short'da: **Related video** → asosiy "Elara - Drifts" videosini tanlang.
+
+---
+
+## 2. STARS ARE WATCHING — Portrait visualizer
+**Fayl:** `Elara_Remix_Stars_Are_Watching_Portrait_1080p.mp4`
+
+**Title:**
+```
+Elara - Stars Are Watching (Remix) | Visualizer
+```
+**Description:**
+```
+Elara — Stars Are Watching (Elara Remix), official visualizer.
+
+LYRICS (chorus)
+Stars are watching, I'm still here
+Every heartbeat calls you near
+Even oceans can't divide
+What we're holding deep inside
+
+🎧 Elara Remix — melodic house & emotional remixes
+🔔 Subscribe for new music every week
+
+Vocals created with AI (Suno). Remix and visuals by Elara Remix.
+
+#remix #visualizer #elara
+```
+**Tags:**
+```
+visualizer, melodic house, remix, elara, elara remix, stars are watching, female vocal, ai music, deep house, emotional house
+```
+
+### Portrait — Shorts
+| Fayl | Title |
+|---|---|
+| `Stars_Portrait_short1.mp4` | `She's still waiting under the stars ✨ #remix #shorts` |
+| `Stars_Portrait_short2.mp4` | `Elara — Stars Are Watching 💙 #housemusic #shorts` |
+| `Stars_Portrait_short3.mp4` | `Every heartbeat calls you near 💫 #remix #shorts` |
