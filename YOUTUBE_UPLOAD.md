@@ -1,6 +1,6 @@
 # Elara Remix: YouTube yuklash rejasi (umumiy)
 
-3 ta asosiy video + 8 ta Short. Barcha matnlar inglizcha (auditoriya — AQSh).
+4 ta asosiy video + 8 ta Short = 12 ta fayl. Barcha matnlar inglizcha (auditoriya — AQSh).
 
 ## Videolar ro'yxati
 | # | Asosiy video | Shortlar |
@@ -8,6 +8,7 @@
 | 1 | NEON DRIFT — `NEON_DRIFT_ELARA_REMIX_Full.mp4` (2:20) | `NEON_DRIFT_Short_1_First_Drop.mp4`, `NEON_DRIFT_Short_2_Final_Drop.mp4` |
 | 2 | Elara Drifts — `Elara_Drifts_1080p.mp4` (2:33) | `Elara_Drifts_short1.mp4`, `Elara_Drifts_short2.mp4`, `Elara_Drifts_short3.mp4` |
 | 3 | Stars Are Watching — `Elara_Remix_Stars_Are_Watching_Portrait_1080p.mp4` (3:03) | `Stars_Portrait_short1.mp4`, `Stars_Portrait_short2.mp4`, `Stars_Portrait_short3.mp4` |
+| 4 | NEON DRIFT (2-versiya) — `NEON_DRIFT_ELARA_REMIX.mp4` | — |
 
 Hamma fayllarni bitta papkaga (masalan `Desktop\Elara_YouTube`) shu fayl bilan birga qo'ying.
 
@@ -36,6 +37,7 @@ Kuniga bitta asosiy video (kechqurun 23:00 = AQSh tushdan keyin) va ertalab 05:0
 | 25-dekabr, 05:00 | Stars Portrait Short 2 |
 | 26-dekabr, 05:00 | Elara Drifts Short 3 |
 | 27-dekabr, 05:00 | Stars Portrait Short 3 |
+| 28-dekabr, 23:00 | **NEON DRIFT (2-versiya)** — `NEON_DRIFT_ELARA_REMIX.mp4` |
 
 Shortlarni asosiy video chiqqandan keyin qo'ying: shunda Short'dagi **Related video** havolasi ishlaydi.
 
@@ -46,6 +48,7 @@ Shu papkadagi videolarni YOUTUBE_UPLOAD.md bo'yicha "Elara Remix" YouTube kanali
 Har birini YouTube Studio orqali yukla, nom/tavsif/teglarni fayldan ol, "Altered content" = Yes,
 "Not made for kids", va jadvaldagi sana/vaqtga Schedule qil (Asia/Tashkent).
 Shortlarga Related video sifatida tegishli asosiy videoni tanla.
+Papkadagi 12 ta video faylning hammasini yukla.
 ```
 
 ---
@@ -190,3 +193,33 @@ Full version on the channel ▶ Elara - Stars Are Watching (Remix)
 #remix #melodichouse #elara #shorts
 ```
 Har bir Short'da: **Related video** → "Elara - Stars Are Watching" videosini tanlang.
+
+---
+
+## 4. NEON DRIFT — 2-versiya
+**Fayl:** `NEON_DRIFT_ELARA_REMIX.mp4`
+
+YouTube bir xil videoni ikki marta qo'yishni yoqtirmaydi ("repetitive content"). Shu sabab bu versiya boshqa nom bilan va bir haftadan keyin chiqadi.
+
+**Title:**
+```
+NEON DRIFT (Elara Remix) | Phonk Night Drive Version 🌃
+```
+**Description:**
+```
+NEON DRIFT — night drive version by Elara Remix.
+
+Neon grid, empty highway, synthwave sun and a heavy phonk beat. Made for late-night drives and the gym.
+
+🎧 Elara Remix — phonk, drift phonk & remixes
+🔔 Subscribe for new music every week
+
+Music made with AI tools. Visuals and edit by Elara Remix.
+
+#phonk #nightdrive #synthwave
+```
+**Tags:**
+```
+phonk, night drive phonk, neon drift, synthwave phonk, retrowave, outrun, drift phonk, car music, gym phonk, elara, elara remix, phonk 2026
+```
+
