@@ -11,5 +11,10 @@ if ! [ -x manim/bin/manim ]; then
   pkg-config --exists pangocairo || { apt-get update -q; apt-get install -y -q libpango1.0-dev libcairo2-dev pkg-config; } >/dev/null
   python3 -m venv manim; manim/bin/pip -q install manim==0.22.1
 fi
+# MakeHuman: haqiqiydek odamlar (tana, teri, soch, kiyim, skelet)
+if ! [ -d mh/x ]; then
+  mkdir -p mh; curl -sf -o mh/d.deb http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman-data_1.1.1-1_all.deb; dpkg -x mh/d.deb mh/x; rm mh/d.deb
+  git clone -q --depth 1 --filter=blob:none --sparse https://github.com/makehumancommunity/makehuman mh/src; git -C mh/src sparse-checkout set makehuman/data/targets
+fi
 wait $a; wait $b
 echo "Tayyor: $L (lemo-opuscar o'z skilli orqali yuklanadi)"

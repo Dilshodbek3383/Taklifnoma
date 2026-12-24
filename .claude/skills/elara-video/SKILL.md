@@ -44,3 +44,5 @@ Avval `bash 3d/tools/setup.sh` (bir necha daqiqa, kutubxonalar `~/skill-libs` ga
 - **Manim** (`~/skill-libs/manim/bin/manim`): grafik, raqam, HUD kerak bo'lganda.
 - **pixelfx**, **lemo-opuscar**: piksel effektlari va film uslublari. Haqiqiydek sahnani buzadigan joyda qo'ymang; intro, o'tish, tush/xotira yoki maxsus uslubli videoda ishlating.
 - Boshqa odamning yuzi, musiqasi yoki asari bu vositalar bilan ham ko'chirilmaydi. ElevenLabs talab qiladigan skriptlar o'rniga `3d/while_they_sleep/audio.py` va `vo.py`.
+- **Odamlar**: `3d/door_girl/mh.py` (MakeHuman, bepul): Elara (qizil kurtka, jinsi, uzun jigarrang soch), turli olomon, skelet bilan poza. Eski `make_elara` o'rniga doim shuni ishlating.
+- **Haqiqiydek joylar**: `3d/door_girl/kit.py` + `3d/tools/ph.py` (Poly Haven model, tekstura, osmon).
