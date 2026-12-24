@@ -5,7 +5,8 @@ tc=N.new('ShaderNodeTexCoord'); sx=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outp
 for p,c in ((.07,(.95,.42,.27)),(.16,(.50,.27,.33)),(.30,(.13,.17,.36))): x=e.new(p); x.color=(*c,1)
 L.new(sx.outputs[2],cr.inputs[0]); mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.3,1.3,6.5); L.new(tc.outputs['Generated'],mp.inputs[0]); ns=N.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value=2.6; ns.inputs['Detail'].default_value=9; ns.inputs['Roughness'].default_value=.58; ns.inputs['Distortion'].default_value=.35; L.new(mp.outputs[0],ns.inputs[0])
 mr=N.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.50; mr.inputs[2].default_value=.72; mr.interpolation_type='SMOOTHSTEP'; L.new(ns.outputs[0],mr.inputs[0]); mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; L.new(mr.outputs[0],mx.inputs[0]); L.new(cr.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(1.0,.50,.36,1)
-lp=N.new('ShaderNodeLightPath'); b2=N.new('ShaderNodeBackground'); L.new(mx.outputs[2],b2.inputs[0]); b2.inputs[1].default_value=.8; ms=N.new('ShaderNodeMixShader'); L.new(lp.outputs['Is Camera Ray'],ms.inputs[0]); L.new(bg.outputs[0],ms.inputs[1]); L.new(b2.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],next(q for q in N if q.type=='OUTPUT_WORLD').inputs[0]); sun(5.2,(1,.60,.30),.24,-2.05,.02)
+lp=N.new('ShaderNodeLightPath'); b2=N.new('ShaderNodeBackground'); L.new(mx.outputs[2],b2.inputs[0]); b2.inputs[1].default_value=.8; ms=N.new('ShaderNodeMixShader'); L.new(lp.outputs['Is Camera Ray'],ms.inputs[0]); L.new(bg.outputs[0],ms.inputs[1]); L.new(b2.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],next(q for q in N if q.type=='OUTPUT_WORLD').inputs[0]); KEYF=aim((-3,-1.5,66),(-.5,5,64),3,3,(1,.7,.45),160)
+sun(5.2,(1,.60,.30),.24,-2.05,.02)
 wall=tex('grey_plaster_02',14,(1.0,.93,.82),.3,1.0,sat=.6,world=False); wall2=tex('large_sandstone_blocks_01',22,(1.0,.86,.68),.7,sat=.8,world=False); roof=tex('clay_roof_tiles',9,(1.0,.62,.45),.8,world=False); gold=principled('gold',(1,.66,.22),.22,1); win=principled('win',(.02,.02,.03),.2,em=(1,.50,.17),es=.75); rock=tex('rock_face_03',46,(.85,.78,.74),1,dist=.06,var=.5); green=tex('aerial_grass_rock',60,(.75,.9,.55),.6)
 class B:     # small mesh builder with material slots 0 wall 1 roof 2 window 3 gold
     def __init__(s): s.bm=bmesh.new()
@@ -105,8 +106,20 @@ def fly(H,q,i):
     H.rot('neck02',('X',.75)); H.rot('spine03',('X',.12))
 FL=[mh.extra(col,i,fly) for i in (4,1,7,12,3)]
 tr=glow('trail',(1,.72,.35),.13,pw=2.2,lo=0,hi=1.4); 
-for k,(x,y,z,h,s) in enumerate(((-1.05,6.4,62.7,.62,1),(3.2,19,69.2,.45,1),(3.5,36,57.5,.85,1),(-9.5,60,75,.5,1),(12,75,62,.2,1),(-16,95,70,.9,1),(20,120,86,.3,1),(5,130,92,-.4,1))):
-    o=inst(FL[k%5],(x,y,z),0,1.0); d=Vector((math.sin(h),math.cos(h),.16)).normalized(); o.rotation_mode='QUATERNION'; o.rotation_quaternion=Matrix.Rotation(-h,3,'Z').to_quaternion()@Matrix.Rotation(-1.36,3,'X').to_quaternion()
-    L_=9 if k else 4; shaft(.0 if k==0 else .06,.10 if k==0 else .22,L_,tr,Vector((x,y,z))-d*(L_/2+.0),d.to_track_quat('Z','Y').to_euler(),20)
-look((0,0,63.5),(4.5,200,84),27)
-setup(60,1500); shoot('city')
+FY=[]
+for k,(x,y,z,h,sp) in enumerate(((-1.5,3.6,63.75,.72,.55),(1.9,8.5,66.0,-.55,.8),(-3.6,17,68.6,.6,1.6),(-9.5,60,75,.5,4),(12,75,66,.2,4),(-16,95,72,.9,5),(20,120,86,-.6,5),(5,130,92,-.4,5))):
+    o=inst(FL[k%5],(x,y,z)); o.rotation_mode='QUATERNION'; m=glow(f'tr{k}',(1,.72,.35),.13,pw=2.2,lo=0,hi=1.4); L_=9 if k else 4; c=shaft(.0 if k==0 else .06,.10 if k==0 else .22,L_,m,(0,0,0),(0,0,0),20); FY.append((o,c,gain(m),Vector((x,y,z)),h,sp,L_))
+setup(60,1500); S=os.environ.get('SHOT','city'); LP=[(n,n.inputs[1].default_value) for n in sc.world.node_tree.nodes if n.type=='BACKGROUND']; SU=next(o for o in bpy.data.objects if o.name=='sun').data; g0=FY[1][2].default_value; scr=[random.Random(i).uniform(0,6) for i in range(8)]
+def pose(t):
+    d=S=='dark'; u=t-tl.SH[S][0]; off=(1-ex(u,.55,.75)) if d else 1
+    for k,(o,c,g,p,h,sp,L_) in enumerate(FY):
+        v=Vector((math.sin(h),math.cos(h),.14)).normalized(); q=p+v*sp*(u+(.4 if d else 0)); R=Matrix.Rotation(-h,3,'Z')@Matrix.Rotation(-1.36+.06*math.sin(t*2+k),3,'X')@Matrix.Rotation(.12*math.sin(t*1.3+k),3,'Y')
+        if d:
+            f=max(0,u-.7); q=q-Vector((0,0,4.9*f*f)); R=Matrix.Rotation(f*(2.2+.3*k),3,'X')@Matrix.Rotation(f*1.7*(-1)**k,3,'Y')@R
+        o.location=q; o.rotation_quaternion=R.to_quaternion(); o.location.z+=.06*math.sin(t*1.8+scr[k]); c.location=q-v*(L_/2+(.6 if k else .95)); c.rotation_euler=v.to_track_quat('Z','Y').to_euler(); g.default_value=g0*off
+    if d:
+        for n,v in LP: n.inputs[1].default_value=v*lerp(.10,.34,off)
+        SU.energy=5.2*lerp(.05,.45,off); setemis(win,3.2*(off if u<.55 else (1 if (u*17)%1<off else 0)))
+        look(Vector((0,0,63.5))+hand(t,.05),(4.5,200,82),25)
+    else: look(Vector((-.7+.35*u,-3+1.5*u,62.9+.25*u))+hand(t,.012),(4.5,200,82-1.2*u),25)
+run(S,pose)

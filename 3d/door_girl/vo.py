@@ -1,0 +1,17 @@
+import sys; sys.path=[p for p in sys.path if p]
+import numpy as np, soundfile as sf; from kokoro_onnx import Kokoro
+K=Kokoro('../tts/kokoro-v1.0.onnx','../tts/voices-v1.0.bin'); N='am_puck'
+L=[('n1','In this town, everyone gets a divine power at eighteen.',N,1.05),
+('n2','My best friend Elara got water.',N,1.02),
+('n3','My neighbor got lightning.',N,1.02),('n3b',"He hasn't paid an electric bill since.",N,1.05),
+('n4','At midnight, it was my turn.',N,.95),
+('n5',"That's it?",N,.9),('n5b',"That's my power? Doors?",N,.95),
+('n6','Fridge doors.',N,1.05),('n6b','Elevator doors.',N,1.05),('n6c','The bank vault.',N,1.0),('n6d',"We don't talk about the bank vault.",N,1.1),
+('n7','They call me Doorman.',N,.92),
+('n8','Then I walked past the old temple.',N,.98),('n8b','That door had been shut for a thousand years.',N,.98),
+('n9','Oh no.',N,.85),('n10','And every power in town went out.',N,.95),
+('r1','Finally.','am_onyx',.75),('r2','The key.','am_onyx',.72)]
+for i,v in enumerate(['am_michael','af_bella','am_fenrir','af_nova','am_eric','bf_emma','bm_george','af_sky']):
+    L+=[(f'h{i}',['Huss!','Huss!','Huss!','Huss!'][i%4],v,1.0),(f'l{i}',['Ha ha ha ha ha!','Hahahaha! Doors!','Ha ha ha! No way!','Hahaha! Oh my gosh!','Heh heh heh heh.','Ha ha ha ha!','Ha ha ha! Doorman!','Hahaha!'][i],v,1.1)]
+for n,t,v,s in L:
+    a,sr=K.create(t,voice=v,speed=s,lang='en-us'); i=np.nonzero(np.abs(a)>.01)[0]; a=a[max(0,i[0]-600):i[-1]+1800]; sf.write(f'vo/{n}.wav',a,sr); print(n,round(len(a)/sr,2),t)

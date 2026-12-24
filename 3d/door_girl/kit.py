@@ -99,3 +99,19 @@ def setup(mist0,mistd):
     c=sc.cycles; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.max_bounces=5; c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=4; c.transparent_max_bounces=24; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'
 def shoot(name):
     os.makedirs(OUT,exist_ok=True); t0=time.time(); sc.render.filepath=f'{OUT}/{name}.exr'; bpy.ops.render.render(write_still=True); print('done',name,round(time.time()-t0,1),flush=True)
+
+import tl
+def ex(t,a,b): return ease((t-a)/(b-a)) if b>a else float(t>=a)
+def hand(t,a=.01,s=1): return Vector((a*(math.sin(t*2.3*s)+.6*math.sin(t*3.9*s+1)),0,a*(math.sin(t*1.9*s+2)+.6*math.sin(t*4.3*s))))
+def run(name,pose):
+    """pose(t) sets everything from absolute film time"""
+    os.makedirs(OUT,exist_ok=True); t0=time.time(); k=0
+    for f in tl.F(name):
+        if f%STEP!=F0%STEP: continue
+        p=f'{OUT}/f{f:04d}'
+        if os.path.exists(p+'.exr'): continue
+        sc.frame_set(f); pose(f/FPS); sc.render.filepath=p+'.tmp.exr'; bpy.ops.render.render(write_still=True); os.replace(p+'.tmp.exr',p+'.exr'); k+=1
+    print('scene',name,k,round(time.time()-t0,1),flush=True)
+def setemis(m,v): bs(m).inputs['Emission Strength'].default_value=v
+def gain(m):   # the final multiplier node of a glow material
+    n=[q for q in m.node_tree.nodes if q.type=='MATH' and q.operation=='MULTIPLY' and not q.inputs[1].is_linked][-1]; return n.inputs[1]

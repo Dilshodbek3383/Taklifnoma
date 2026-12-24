@@ -46,7 +46,30 @@ for s_ in (-1,1):
 F_=[o for n,o in model('fir_tree_01').items() if '_c_' in n or '_b_' in n]
 for x,y,k in ((-12.8,-4,.75),(13.3,-5.5,.85),(-15.5,-9,1.0),(16.5,-10,1.05),(-11.8,-13,.45),(12.4,-13.5,.5),(-19,-2,.9),(20,-3,.95),(-24,3,1),(25,4,1.0),(-27,10,.9),(28,12,.9)): inst(F_[rnd.randrange(2)],(x,y,max(-4,cliff(x,y))-.4),rnd.uniform(0,6),k)
 import mh
-E_=mh.elara(col); E_.stand(arm=.74,elbow=.12,head=-.12); E_.root.location=(-.55,-7.2,-2.72)
-aim((-3,-10,1.5),(-.55,-7.2,-1.6),1.5,2.5,(.6,.72,1),45); aim((2,-5.0,1.5),(-.55,-7.2,-1.4),1.2,2,(.6,.88,1),70)
-look((.75,-13.6,-1.75),(-.25,0,4.9),21)
-setup(8,60); shoot('gate')
+S_=os.environ.get('SHOT','gate'); E_=mh.doorman(col)
+K1=aim((-3,-10,1.5),(-.55,-7.2,-1.6),1.5,2.5,(.6,.72,1),45); K2=aim((2,-5.0,1.5),(-.55,-7.2,-1.4),1.2,2,(.6,.88,1),70); VL=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.energy>10000][0]; VM=bpy.data.materials['void']; RG=[(gain(bpy.data.materials[f'ry{i}']),gain(bpy.data.materials[f'ry{i}']).default_value) for i in range(3)]
+eye=emis('eye',(1,.10,.02),60); EY=[loft('ey',[ell(-.17,.02,.01,n=12),ell(-.08,.20,.05,n=12),ell(0,.30,.07,n=12),ell(.08,.24,.05,n=12),ell(.15,.02,.01,n=12)],eye,None,(s*.62,Y+1.6,8.6),1) for s in (-1,1)]
+for o,s in zip(EY,(-1,1)): o.rotation_euler=(0,s*.28,0); o.scale=(1.35,1,1.15); o.hide_render=True
+WB=[n for n in sc.world.node_tree.nodes if n.type=='MAP_RANGE'][0]; w0=(WB.inputs[3].default_value,WB.inputs[4].default_value); SU=[o for o in bpy.data.objects if o.name=='sun'][0].data
+EL=aim((0,Y+2.4,8.5),(0,-10,-3),2,2,(1,.12,.03),0)
+setup(8,60)
+def stairz(y): return -3.375+.25*max(-1,min(13,math.floor((y+9+.5)/.62))) if y>-9.5 else -3.62
+def pose(t):
+    if S_=='gate':
+        u=t-31.2; op=ex(u,4.5,6.6); op=op*.30+.0; li=ex(u,4.45,5.6)
+        w=min(u,3.9); y=-11.2+.95*w; a=1-ex(u,3.6,3.95); dz=mh.walk(E_,u*4.6,a,lean=.05,head=.22*ex(u,1.4,2.2)); 
+        yf=y; z=lerp(stairz(yf-.31),stairz(yf+.31),.5+.5*math.sin(((yf+9)/.62%1-.5)*math.pi)) if yf>-9.4 else -3.62
+        E_.root.location=(-.55,yf-.10*ex(u,5.6,6.2),z+dz+.02); E_.root.rotation_euler=(0,0,0)
+        if u>5.6: E_.stand(arm=.72,elbow=.3,lean=-.06*ex(u,5.6,5.9),head=.22)
+        sh=.0 if u<4.5 else .035*(1-ex(u,5,6.6)); look(Vector((.75,-15.4+.42*u,-2.05+.06*u))+hand(t,.008)+Vector((sh*math.sin(t*61),0,sh*math.sin(t*47))),(-.25,0,4.4),22)
+        for m in EY: m.hide_render=True
+    else:
+        u=t-41.9; op=lerp(.30,.52,ex(u,.1,.9)); li=0; E_.stand(arm=.72,elbow=.35,lean=-.05,head=.25); E_.root.location=(-.55,-7.7-.25*ex(u,1.0,1.7),stairz(-7.7)+.02); on=(1 if u>.95 else 0)*(0 if .99<u<1.06 else 1); bl=1-.92*(math.exp(-((u-2.05)/.055)**2))
+        for m,s in zip(EY,(-1,1)): m.hide_render=not on; m.scale=(2.0,1,1.9*bl); m.location=(s*.78+.02*math.sin(t*1.1),Y+1.6,8.0+.25*ex(u,1,3.6)+.03*math.sin(t*1.7))
+        EL.data.energy=1500*on*bl; look(Vector((.62,-14.2+.55*u,-1.75+.05*u))+hand(t,.008),(-.12,0,4.7),lerp(24,28,ex(u,1,3.6)))
+    for n,q in ld: q.rotation_euler=(0,0,(1 if 'left' in n else -1)*op*1.8)
+    fk=1+.06*math.sin(t*29)
+    setemis(VM,3.5*li*fk+.0); VL.data.energy=16000*li*fk
+    for g,v in RG: g.default_value=v*li*fk
+    k=1 if S_=='gate' else .42; WB.inputs[3].default_value=w0[0]*k; WB.inputs[4].default_value=w0[1]*k; SU.energy=1.1*k
+run(S_,pose)

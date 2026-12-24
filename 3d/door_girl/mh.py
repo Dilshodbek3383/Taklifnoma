@@ -1,7 +1,7 @@
 """Realistic people from MakeHuman data (base body, targets, skins, clothes, hair, rig). Faces +Y, metres, feet at z=0."""
-import numpy as np, json, os, bpy
+import numpy as np, json, os, bpy, math
 from mathutils import Vector, Matrix
-D=os.environ.get('MH_DATA',''+os.path.expanduser('~')+'/skill-libs/mh/x/usr/share/makehuman/data'); TG=os.environ.get('MH_TARGETS',''+os.path.expanduser('~')+'/skill-libs/mh/src/makehuman/data/targets/macrodetails')
+D=os.environ.get('MH_DATA','/tmp/claude-0/s/988046823781/scratchpad/mh/deb/x/usr/share/makehuman/data'); TG=os.environ.get('MH_TARGETS','/tmp/claude-0/s/988046823781/scratchpad/mh/mh/makehuman/data/targets/macrodetails')
 _b=np.load(f'{D}/3dobjs/base.npz'); _rig=json.load(open(f'{D}/rigs/default.mhskel')); _w=json.load(open(f'{D}/rigs/default_weights.mhw'))['weights']
 BN=list(_w); BI={b:i for i,b in enumerate(BN)}; NV=len(_b['coord'])
 WM=np.zeros((NV,len(BN)),np.float32)
@@ -121,15 +121,25 @@ class Human:
         for b,r in k.items(): s.rot(b.replace('_','.') if b[-2:] in('_L','_R') else b,*r)
     def stand(s,arm=.80,elbow=.10,legs=.06,lean=0,head=0,turn=0):
         for sd,q in(('.L',1),('.R',-1)):
-            s.rot('upperarm01'+sd,('Y',-q*arm),('X',.05)); s.rot('lowerarm01'+sd,('X',elbow)); s.rot('upperleg01'+sd,('Y',-q*legs*.9),('Z',q*.0)); s.rot('foot'+sd,('Y',q*legs*.7)); 
+            s.rot('upperarm01'+sd,('Y',-q*arm),('X',.05)); s.rot('lowerarm01'+sd,('X',elbow-.42)); s.rot('upperleg01'+sd,('Y',-q*legs*.9),('Z',q*.0)); s.rot('foot'+sd,('Y',q*legs*.7)); 
             for f in range(2,6):
                 for j in(1,2,3): s.rot(f'finger{f}-{j}{sd}',('Y',q*-.22))
         s.rot('spine03',('X',-lean)); s.rot('neck02',('X',-head),('Z',turn))
+def walk(H,ph,amp=1,arm=.8,lean=.03,head=0):
+    H.stand(arm=arm,elbow=.22,lean=lean,head=head,legs=.045)
+    for sd,g,o in(('.L',1,0),('.R',-1,math.pi)):
+        q=ph+o; H.rot('upperleg01'+sd,('X',.40*amp*math.sin(q)+.04),('Y',-g*.04)); H.rot('lowerleg01'+sd,('X',-amp*(.10+.85*max(0,math.cos(q))**2))); H.rot('foot'+sd,('X',amp*.18*math.sin(q)))
+        H.rot('upperarm01'+sd,('Y',-g*arm),('X',-.32*amp*math.sin(q)+.03)); H.rot('lowerarm01'+sd,('X',-.16+.22*amp*max(0,-math.sin(q))))
+    H.rot('spine05',('Z',.05*amp*math.sin(ph)))
+    return .022*amp*math.cos(2*ph)-.02*amp
 P_='clothes/'; HR='hair/'
 FACE=[('eyes/low-poly',dict(mat='../materials/brown',rough=.1)),('eyebrows/eyebrow001',dict(hair=True)),('eyelashes/eyelashes01',dict(hair=True))]
 def elara(col,**k):
     jk=dict(tint=(2.6,.30,.20),rough=.8,sat=.25); jn=dict(rough=.85,val=.55,sat=.8)
     return Human(col,parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'long01',dict(hair=True,rough=.38,tint=(1.6,1.1,.9),flat=(.115,.045,.020)))]+FACE,height=.25,ideal=1,**k)
+def doorman(col,**k):
+    jk=dict(tint=(9.5,5.6,.62),rough=.78,sat=.12); jn=dict(rough=.85,val=.5,sat=.7)
+    return Human(col,sex='male',skin='young_caucasian_male/young_caucasian_male',parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'short02',dict(hair=True,rough=.5,tint=(.9,.68,.5)))]+FACE,height=.15,ideal=.7,**k)
 SK={'f':['young_caucasian_female/young_caucasian_female','young_african_female/young_african_female','young_asian_female/young_asian_female','middleage_caucasian_female/middleage_caucasian_female'],'m':['young_caucasian_male/young_caucasian_male','young_african_male/young_african_male','young_asian_male/young_asian_male','middleage_caucasian_male/middleage_caucasian_male']}
 TI=[(1,1,1),(.5,.6,1.3),(1.7,.9,.5),(.45,.45,.5),(1.3,1.2,1.0),(.6,1.1,.7),(1.8,.5,.5),(1.1,1.1,1.5)]
 def extra(col,i,poser=None):

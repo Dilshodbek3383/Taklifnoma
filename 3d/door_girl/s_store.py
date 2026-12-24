@@ -14,7 +14,8 @@ def pane(x,w,y):
     for q in (-1,1): box('fr',.06,.07,2.8,frm,(x+q*w/2,y,1.4))
     box('fr',w,.07,.09,frm,(x,y,2.78)); box('fr',w,.07,.14,frm,(x,y,.07))
 gap=.95
-pane(-3.5,2.2,Y); pane(3.5,2.2,Y); pane(-1.2-gap,2.0*.6,Y+.08); pane(1.2+gap,2.0*.6,Y+.08)
+pane(-3.5,2.2,Y); pane(3.5,2.2,Y); 
+_o=set(bpy.data.objects); pane(-.6,1.2,Y+.08); DL=[(o,o.location.x) for o in set(bpy.data.objects)-_o]; _o=set(bpy.data.objects); pane(.6,1.2,Y+.08); DR=[(o,o.location.x) for o in set(bpy.data.objects)-_o]
 box('sens',.35,.12,.10,M['black'],(0,Y-.12,2.88),bev=.02); box('led',.05,.02,.03,emis('gr',(.1,1,.3),30),(0,Y-.19,2.88))
 # interior
 wh=principled('wh',(.8,.8,.8),.5); box('fl',9.2,9,.1,tex('marble_tiles',2.4,(1,1,1),.1,.5),(0,Y+4.6,-.02)); box('bk',9.2,.2,3.2,wh,(0,Y+9,1.6)); box('ce',9.2,9,.1,wh,(0,Y+4.6,3.05))
@@ -42,8 +43,20 @@ for n,o in T.items():
 inst(tb,(4.7,2.2,0),.6,1.1); inst(tb,(4.35,1.75,0),2.2,.9); SL=next(iter(model('street_lamp_01').values())); inst(SL,(-4.6,-.9,0),math.pi/2,1.25)
 spot((-4.2,-.9,4.6),(-3.6,-.6,0),2.2,(1,.62,.28),420)
 import mh
-E_=mh.elara(col); E_.stand(arm=.72,elbow=.25,head=-.03); E_.root.location=(-.38,-1.0,0); E_.root.rotation_euler=(0,0,.06)
-aim((-2.6,-4.2,3.2),(-.4,-1,1.2),.8,1.4,(1,.62,.32),60)
-aim((0,Y+.6,2.4),(0,-3,0),3.5,2.2,(.9,1,.96),260)
-look((.62,-5.6,1.30),(.02,3.0,1.80),31,0,2.8,4.7)
-setup(4,60); shoot('store')
+E_=mh.doorman(col); K_=aim((-2.6,-4.2,3.2),(-.4,-1,1.2),.8,1.4,(1,.62,.32),60); AF=aim((0,Y+.6,2.4),(0,-3,0),3.5,2.2,(.9,1,.96),260)
+IL=[m for m in bpy.data.materials if m.name.split('.')[0] in ('lt','fe','fe2')]; I0=[bs(m).inputs['Emission Strength'].default_value for m in IL]; AR=[o for o in bpy.data.objects if o.name.startswith('a') and o.type=='LIGHT' and o.data.type=='AREA' and abs(o.location.z-2.9)<.01][0]; led=bpy.data.materials['gr']
+setup(4,60)
+def pose(t):
+    u=t-16.4; op=ex(u,.95,1.55)
+    for o,x in DL: o.location.x=x-1.0*op
+    for o,x in DR: o.location.x=x+1.0*op
+    setemis(led,30 if u>.8 else .5)
+    # walks in from the left, stops when the doors open, slowly turns to them, looks at his hands
+    w=min(u,.95); x=-1.75+1.35*w+.12*ex(u,.95,1.25); yaw=lerp(-math.pi/2,0,ex(u,1.25,2.0)); a=1-ex(u,.9,1.2)
+    dz=mh.walk(E_,u*5.2,a,lean=.10-.06*ex(u,1.2,1.6),head=-.28*(1-ex(u,1.0,1.4))+.25*ex(u,2.9,3.2)*(-1)*(1-ex(u,4.4,4.7)))
+    h=ex(u,2.7,3.1)*(1-ex(u,4.7,5.1))
+    if h>0:
+        for sd,g in(('.L',1),('.R',-1)): E_.rot('upperarm01'+sd,('Y',-g*.75),('X',.35*h)); E_.rot('lowerarm01'+sd,('X',.25+1.2*h),('Z',-g*.25*h))
+    E_.root.location=(x,-1.0,dz); E_.root.rotation_euler=(0,0,yaw)
+    look(Vector((.62-.12*u*.3,-5.6+.10*u,1.30))+hand(t,.008),(.02,3.0,1.72),31,0,2.8,4.7)
+run('store',pose)
