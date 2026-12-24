@@ -34,3 +34,13 @@ Skriptlar: `3d/scene.py` (Blender sahnasi, uchta kadrlash) va `3d/post.py` (tuma
 - Renderni fonda 2 ta jarayonda (juft/toq kadrlar) yuriting. 4 yadroli CPU'da kadriga ~34 s (24 fps'da 10 s video ~2 soat). Fon vazifasi 2 soatda to'xtaydi: o'sha buyruqni qayta bering, tayyor kadrlar o'tkazib yuboriladi (oxirgi 2 kadrni o'chirib qayta render qiling).
 - Yakunda kadrlar jadvali, davomiylik va ovozni tekshiring, foydalanuvchiga render vaqtini oldindan ayting.
 - 100 MB dan katta fayl GitHub'ga sig'maydi.
+
+## Qo'shimcha skillar (foydalanuvchi har safar ishlatishni so'ragan)
+Avval `bash 3d/tools/setup.sh` (bir necha daqiqa, kutubxonalar `~/skill-libs` ga tushadi). Har videoda quyidagilarni ko'rib chiqing va sahnaga yaraydiganini ishlating:
+- **Blender** (`blender-car-film`, `blender-forest`, `blender-film` skillari): haqiqiy model, tekstura va HDRI (Poly Haven, CC0), o'rmon/yo'l, mashina rigi. Asosiy asos shu. Yuklash `api.polyhaven.com` va `dl.polyhaven.org` ga ruxsat talab qiladi.
+- **Rapier** (`~/skill-libs/py/bin/python`, `rapier3d`): urilish, sochilish, qulash. Namuna: `3d/tools/rapier_test.py`. Holatlarni kadrma-kadr yozib, bpy'da keyframe qiling.
+- **video-shotcraft**: kamera harakati, ritm, o'tish va yozuv kartalari. Remotion renderi: `--browser-executable=<chrome-headless-shell>`.
+- **librosa** (o'sha venv): qo'shiqli klipda zarblarni topib, kesish va kuchli harakatni zarbga qo'yish.
+- **Manim** (`~/skill-libs/manim/bin/manim`): grafik, raqam, HUD kerak bo'lganda.
+- **pixelfx**, **lemo-opuscar**: piksel effektlari va film uslublari. Haqiqiydek sahnani buzadigan joyda qo'ymang; intro, o'tish, tush/xotira yoki maxsus uslubli videoda ishlating.
+- Boshqa odamning yuzi, musiqasi yoki asari bu vositalar bilan ham ko'chirilmaydi. ElevenLabs talab qiladigan skriptlar o'rniga `3d/while_they_sleep/audio.py` va `vo.py`.
