@@ -2,7 +2,7 @@ import sys; sys.path=[p for p in sys.path if p]
 import numpy as np, soundfile as sf; from kokoro_onnx import Kokoro
 K=Kokoro('../tts/kokoro-v1.0.onnx','../tts/voices-v1.0.bin'); N='am_puck'
 L=[('n1','On your eighteenth birthday, you get a divine power.',N,1.12),
-('n2','My best friend Elara got water.',N,1.15),
+('n2','My best friend Elara got water.',N,1.0),
 ('n3','My neighbor got lightning.',N,1.15),('n3b',"He hasn't paid an electric bill since.",N,1.19),
 ('n4','At midnight, it was my turn.',N,1.07),
 ('n5',"That's it?",N,.9),('n5b',"That's my power? Doors?",N,1.07),
