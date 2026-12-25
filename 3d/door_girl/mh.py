@@ -139,7 +139,7 @@ def elara(col,**k):
     return Human(col,parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'long01',dict(hair=True,rough=.38,tint=(1.6,1.1,.9),flat=(.115,.045,.020)))]+FACE,height=.25,ideal=1,**k)
 def doorman(col,**k):
     jk=dict(tint=(9.5,5.6,.62),rough=.78,sat=.12); jn=dict(rough=.85,val=.5,sat=.7)
-    H=Human(col,sex='male',skin='young_caucasian_male/young_caucasian_male',parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'short02',dict(hair=True,rough=.5,tint=(.9,.68,.5)))]+FACE,height=.15,ideal=.7,**k)
+    H=Human(col,sex='male',skin='young_caucasian_male/young_caucasian_male',parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'short02',dict(hair=True,rough=.5,tint=(.9,.68,.5)))]+[('eyes/low-poly',dict(mat='../materials/brownlight',rough=.1))]+FACE[1:],height=.15,ideal=.7,**k)
     H.fwd=1; strands(H); return H
 SK={'f':['young_caucasian_female/young_caucasian_female','young_african_female/young_african_female','young_asian_female/young_asian_female','middleage_caucasian_female/middleage_caucasian_female'],'m':['young_caucasian_male/young_caucasian_male','young_african_male/young_african_male','young_asian_male/young_asian_male','middleage_caucasian_male/middleage_caucasian_male']}
 TI=[(1,1,1),(.5,.6,1.3),(1.7,.9,.5),(.45,.45,.5),(1.3,1.2,1.0),(.6,1.1,.7),(1.8,.5,.5),(1.1,1.1,1.5)]
@@ -172,16 +172,16 @@ def face(H,blink=0,brow=0,look=(0,0),mouth=0,lid=float(os.environ.get('LID','.5'
     for sd in('.L','.R'):
         H.rot('orbicularis03'+sd,('X',-lid*blink)); H.rot('orbicularis04'+sd,('X',.12*blink)); H.rot('eye'+sd,('X',look[1]),('Z',look[0])); H.rot('oculi01'+sd,('X',-.35*brow)); H.rot('oculi02'+sd,('X',-.25*brow))
     H.rot('jaw',('X',-.2*mouth))
-def strands(H,n=15000,seed=5):
+def strands(H,n=42000,seed=5):
     "real hair strands grown over the hair cap mesh, bound to the head bone"
     cap=next(o for o in H.objs if 'short' in o.name or 'long' in o.name); me=cap.data; r=np.random.default_rng(seed)
     co=np.array([v.co for v in me.vertices]); me.calc_loop_triangles(); T=np.array([t.vertices for t in me.loop_triangles]); A,B,C_=co[T[:,0]],co[T[:,1]],co[T[:,2]]; cr=np.cross(B-A,C_-A); ar=np.linalg.norm(cr,axis=1); N=cr/np.maximum(ar,1e-9)[:,None]
-    c=(co.max(0)+co.min(0))/2; h=co[:,2].max()-co[:,2].min(); out=((A+B+C_)/3-c); N*=np.sign((N*out).sum(1))[:,None]; w=ar*((A+B+C_)[:,2]/3>co[:,2].min()+.10*h)
+    c=(co.max(0)+co.min(0))/2; h=co[:,2].max()-co[:,2].min(); out=((A+B+C_)/3-c); N*=np.sign((N*out).sum(1))[:,None]; M_=(A+B+C_)/3; fy=(M_[:,1]-c[1])*(1 if H.fwd>0 else -1)/(co[:,1].max()-c[1]); w=ar*(M_[:,2]>co[:,2].min()+.10*h)*(1+1.6*np.clip(fy,0,1))
     t=r.choice(len(T),n,p=w/w.sum()); u=np.sqrt(r.random(n)); v=r.random(n); P=A[t]*(1-u)[:,None]+B[t]*(u*(1-v))[:,None]+C_[t]*(u*v)[:,None]; nn=N[t]
     fr=np.array([0,1.,0]) if H.fwd>0 else np.array([0,-1.,0]); crown=np.array([c[0]+.012,c[1]-fr[1]*.035,co[:,2].max()]); d=P-crown; d-=nn*(d*nn).sum(1)[:,None]; d/=np.linalg.norm(d,axis=1)[:,None]+1e-6
     top=np.clip((P[:,2]-c[2])/(co[:,2].max()-c[2]),0,1); side=np.array([1.,0,0]); d=d+.55*top[:,None]*side+.25*fr*top[:,None]
-    cl=r.standard_normal((260,3)); k=np.argmin(((P[:,None,::1]-P[r.integers(0,n,260)][None])**2).sum(2),1) if n<=20000 else r.integers(0,260,n); jit=cl[k]*.30+r.standard_normal((n,3))*.16; d=d+jit; d-=nn*np.minimum(0,(d*nn).sum(1))[:,None]; d/=np.linalg.norm(d,axis=1)[:,None]
-    L=(.018+.030*top)*r.uniform(.75,1.2,n); K=6; X=np.zeros((n,K,3))
+    cl=r.standard_normal((260,3)); k=np.argmin(((P[:,None,::1]-P[r.integers(0,n,260)][None])**2).sum(2),1) if n<=60000 else r.integers(0,260,n); jit=cl[k]*.30+r.standard_normal((n,3))*.16; d=d+jit+(.95*np.clip(fy[t],0,1)*(1-.5*top))[:,None]*side; d-=nn*np.minimum(0,(d*nn).sum(1))[:,None]; d/=np.linalg.norm(d,axis=1)[:,None]
+    fq=np.clip(fy[t],0,1); L=(.018+.030*top)*(1-.40*fq*np.clip(1.25-top,0,1))*r.uniform(.6,1.2,n); K=6; X=np.zeros((n,K,3))
     lift=.30+.55*top*r.uniform(.5,1.2,n)
     for j in range(K): s=j/(K-1); X[:,j]=P-nn*.007+(d*(L*s)[:,None])+nn*(L*lift*(s-.75*s*s)+.004*s)[:,None]; X[:,j,2]-=.35*L*s*s
     hc=bpy.data.hair_curves.new('hair'); hc.add_curves([K]*n); hc.points.foreach_set('position',X.ravel().astype('f4')); ra=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT'); ra.data.foreach_set('value',np.tile(np.linspace(1,.25,K),n).astype('f4')*.00011)
@@ -191,6 +191,7 @@ def strands(H,n=15000,seed=5):
     nt.links.new(b.outputs[0],next(q for q in nt.nodes if q.type=='OUTPUT_MATERIAL').inputs[0]); hc.materials.append(m)
     pb=H.rig.data.bones['head']; o.parent=H.rig; o.parent_type='BONE'; o.parent_bone='head'; o.matrix_parent_inverse=(Matrix.Translation((0,pb.length,0))).inverted()@pb.matrix_local.inverted()   # rest pose = mesh space
     for v in me.vertices: v.co=Vector(np.array(v.co)-.0065*np.array(v.co-Vector(c))/np.linalg.norm(np.array(v.co)-c))
+    import bmesh; bm=bmesh.new(); bm.from_mesh(me); s_=1 if H.fwd>0 else -1; zf=[v.co.z for v in bm.verts if (v.co.y-c[1])*s_>.55*(co[:,1].max()-c[1])]; lim=min(zf)+.022 if zf else -9; bmesh.ops.delete(bm,geom=[f for f in bm.faces if (f.calc_center_median().y-c[1])*s_>.30*(co[:,1].max()-c[1]) and f.calc_center_median().z<lim],context='FACES'); bm.to_mesh(me); bm.free()
     for mt in me.materials:
         b=next((q for q in mt.node_tree.nodes if q.type=='BSDF_PRINCIPLED'),None)
         if b:

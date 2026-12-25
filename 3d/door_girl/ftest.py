@@ -1,4 +1,4 @@
-import sys,os; sys.argv=['x','FT','1080','1920','32','0','1']; os.environ['SHOT']='face'
+import sys,os; sys.argv=['x','FT','720','1280','20','0','1']; os.environ['SHOT']='face'
 import tl; tl.F=lambda n:[]
 src=open('s_store.py').read(); exec(compile(src,'s_store.py','exec'))
 import kit
