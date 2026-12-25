@@ -61,11 +61,11 @@ if LA:   # red cape: a cloth strip simulated by hand in pose()
 setup(7,60)
 def pose(t):
     if LA:
-        u=t-28.0; b=0; p=0
+        u=t-tl.SH['laugh'][0]; b=0; p=0
         for sd,g in(('.L',1),('.R',-1)): pass
         E_.stand(arm=.8,elbow=.2,head=.12,legs=-.10,lean=.05)
         for sd,g in(('.L',1),('.R',-1)): E_.rot('upperarm01'+sd,('Y',-g*.35),('X',-.15)); E_.rot('lowerarm01'+sd,('Y',g*-1.35),('X',.25))
-        drop=ex(u,1.75,2.1); E_.rot('spine03',('X',-.16*drop+.05)); E_.rot('neck02',('X',-.5*drop+.1))
+        drop=ex(u,2.05,2.4); E_.rot('spine03',('X',-.16*drop+.05)); E_.rot('neck02',('X',-.5*drop+.1))
         if drop>0: [E_.rot('upperarm01'+sd,('Y',-g*lerp(.35,.78,drop)),('X',-.15*(1-drop))) or E_.rot('lowerarm01'+sd,('Y',-g*1.35*(1-drop)),('X',.25)) for sd,g in(('.L',1),('.R',-1))]
         E_.root.rotation_euler=(0,0,0); co=[]
         for j in range(23):
@@ -75,8 +75,8 @@ def pose(t):
         CAPE.data.vertices.foreach_set('co',co); CAPE.data.update()
         look(Vector((.95-.12*u,-4.3+.15*u,.95))+hand(t,.008),(.05,3,2.75),25)
     else:
-        u=t-11.2; b=ex(u,3.05,3.22)*(1-ex(u,4.55,4.95)); fl=1+.05*math.sin(t*31); p=1
-        q=ex(u,3.1,3.5)*(1-ex(u,4.7,5.1)); E_.stand(arm=.78,elbow=.18,lean=-.07*q,head=.45*q-.05+.2*(1-q)*ex(u,2.0,2.6))
+        u=t-tl.SH['plaza'][0]; b=ex(u,3.05,3.22)*(1-ex(u,4.2,4.5)); fl=1+.05*math.sin(t*31); p=1
+        q=ex(u,3.1,3.5)*(1-ex(u,4.35,4.7)); E_.stand(arm=.78,elbow=.18,lean=-.07*q,head=.45*q-.05+.2*(1-q)*ex(u,2.0,2.6))
         for sd,g in(('.L',1),('.R',-1)): E_.rot('upperarm01'+sd,('Y',-g*lerp(.78,.36,q)),('X',.1*q)); E_.rot('lowerarm01'+sd,('X',.18+.25*q),('Z',-g*.9*q))
         look(Vector((.45-.10*u,-6.0+.28*u,1.75))+hand(t,.008+.02*b),(0,3,3.35),22)
     SPL.data.energy=170000*b*(1 if LA else fl); 

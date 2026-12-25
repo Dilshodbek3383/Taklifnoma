@@ -74,7 +74,7 @@ for i in range(170):
     R,h,n=TI[rnd.randrange(4)]; a=rnd.uniform(math.pi*.95,math.pi*2.05); r=R+rnd.choice((6,7,-9,-21))+rnd.uniform(-2,2); inst(F_,(C.x+r*math.cos(a),C.y+r*math.sin(a),h-1),rnd.uniform(0,6),rnd.uniform(.45,.95))
 # waterfalls
 wf=principled('wf',(.9,.95,1),.35,em=(.8,.9,1),es=.25)
-for a,k in ((-1.95,0),(-1.35,1),(-1.0,0),(-2.4,1)):
+for a,k in ():
     R,h,_=TI[k]; bm=bmesh.new(); L_=[]
     for j in range(30):
         u=j/29; r=R+15+5*u**.5; w=2.2+2.4*u; z=h+.8-(74 if k==0 else 27)*u*u-1*u; c=Vector((C.x+r*math.cos(a),C.y+r*math.sin(a),z)); t=Vector((-math.sin(a),math.cos(a),0)); L_.append([bm.verts.new(c+t*(x*w)+Vector((math.cos(a),math.sin(a),0))*(1.1*math.sin(x*5+j*.3))) for x in (-1,-.6,-.2,.2,.6,1)])

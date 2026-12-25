@@ -56,15 +56,15 @@ setup(8,60)
 def stairz(y): return -3.375+.25*max(-1,min(13,math.floor((y+9+.5)/.62))) if y>-9.5 else -3.62
 def pose(t):
     if S_=='gate':
-        u=t-31.2; op=ex(u,4.5,6.6); op=op*.30+.0; li=ex(u,4.45,5.6)
-        w=min(u,3.9); y=-11.2+.95*w; a=1-ex(u,3.6,3.95); dz=mh.walk(E_,u*4.6,a,lean=.05,head=.22*ex(u,1.4,2.2)); 
+        u=t-tl.SH['gate'][0]; op=ex(u,4.0,6.1); op=op*.30+.0; li=ex(u,3.95,5.1)
+        w=min(u,3.4); y=-11.2+1.09*w; a=1-ex(u,3.1,3.45); dz=mh.walk(E_,u*4.6,a,lean=.05,head=.22*ex(u,1.4,2.2)); 
         yf=y; z=lerp(stairz(yf-.31),stairz(yf+.31),.5+.5*math.sin(((yf+9)/.62%1-.5)*math.pi)) if yf>-9.4 else -3.62
-        E_.root.location=(-.55,yf-.10*ex(u,5.6,6.2),z+dz+.02); E_.root.rotation_euler=(0,0,0)
-        if u>5.6: E_.stand(arm=.72,elbow=.3,lean=-.06*ex(u,5.6,5.9),head=.22)
-        sh=.0 if u<4.5 else .035*(1-ex(u,5,6.6)); look(Vector((.75,-15.4+.42*u,-2.05+.06*u))+hand(t,.008)+Vector((sh*math.sin(t*61),0,sh*math.sin(t*47))),(-.25,0,4.4),22)
+        E_.root.location=(-.55,yf-.10*ex(u,5.0,5.6),z+dz+.02); E_.root.rotation_euler=(0,0,0)
+        if u>5.0: E_.stand(arm=.72,elbow=.3,lean=-.06*ex(u,5.0,5.3),head=.22)
+        sh=.0 if u<4.0 else .035*(1-ex(u,4.5,6.1)); look(Vector((.75,-15.4+.42*u,-2.05+.06*u))+hand(t,.008)+Vector((sh*math.sin(t*61),0,sh*math.sin(t*47))),(-.25,0,4.4),22)
         for m in EY: m.hide_render=True
     else:
-        u=t-41.9; op=lerp(.30,.52,ex(u,.1,.9)); li=0; E_.stand(arm=.72,elbow=.35,lean=-.05,head=.25); E_.root.location=(-.55,-7.7-.25*ex(u,1.0,1.7),stairz(-7.7)+.02); on=(1 if u>.95 else 0)*(0 if .99<u<1.06 else 1); bl=1-.92*(math.exp(-((u-2.05)/.055)**2))
+        u=t-tl.SH['eyes'][0]; op=lerp(.30,.52,ex(u,.1,.9)); li=0; E_.stand(arm=.72,elbow=.35,lean=-.05,head=.25); E_.root.location=(-.55,-7.7-.25*ex(u,1.0,1.7),stairz(-7.7)+.02); on=(1 if u>.95 else 0)*(0 if .99<u<1.06 else 1); bl=1-.92*(math.exp(-((u-2.05)/.055)**2))
         for m,s in zip(EY,(-1,1)): m.hide_render=not on; m.scale=(2.0,1,1.9*bl); m.location=(s*.78+.02*math.sin(t*1.1),Y+1.6,8.0+.25*ex(u,1,3.6)+.03*math.sin(t*1.7))
         EL.data.energy=1500*on*bl; look(Vector((.62,-14.2+.55*u,-1.75+.05*u))+hand(t,.008),(-.12,0,4.7),lerp(24,28,ex(u,1,3.6)))
     for n,q in ld: q.rotation_euler=(0,0,(1 if 'left' in n else -1)*op*1.8)

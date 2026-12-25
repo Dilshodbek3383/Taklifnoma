@@ -25,7 +25,7 @@ if S_=='bolt':
     def bpos(b,tail=True): p=H.rig.pose.bones[b]; return H.rig.matrix_world@(p.tail if tail else p.head)
     def seg(o,a,b,r): d=b-a; o.location=(a+b)/2; o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); o.scale=(r,r,d.length)
     def pose(t):
-        u=t-7.4; f=round(t*24)//2; q=random.Random(f*7); H.stand(arm=.72,elbow=.3,head=-.18+.05*math.sin(t*2),lean=.02,turn=.12)
+        u=t-tl.SH['bolt'][0]; f=round(t*24)//2; q=random.Random(f*7); H.stand(arm=.72,elbow=.3,head=-.18+.05*math.sin(t*2),lean=.02,turn=.12)
         H.rot('upperarm01.L',('Y',-.70),('X',.55)); H.rot('lowerarm01.L',('X',1.25),('Z',.42)); H.rot('upperarm01.R',('Y',.60),('X',.62)); H.rot('lowerarm01.R',('X',1.30),('Z',-.22))
         for k in (3,4,5):
             for j in (1,2,3): H.rot(f'finger{k}-{j}.R',('X',.9))
@@ -63,8 +63,8 @@ elif S_=='fridge':
     food('russian_food_cans_01',-.95,2.55,.95,1,0,1)
     E_=mh.doorman(col); aim((-2.6,-.5,2.7),(0,2.4,1),1.2,1.2,(1,.72,.46),190); aim((2.4,-1.5,2.6),(.2,.8,1.2),.8,1,(.5,.65,1),90); aim((0,.6,2.9),(-.6,2.4,.8),2.4,1,(1,.80,.58),75); setup(3,40)
     def pose(t):
-        u=t-22.0
-        for p,s,d,a in DO: k=ex(u,.18+d,.55+d); p.rotation_euler=(0,0,s*a*k*(1+.05*math.sin((u-d)*22)*math.exp(-max(0,u-d-.4)*6)))
+        u=t-tl.SH['fridge'][0]
+        for p,s,d,a in DO: k=ex(u,.12+d,.42+d); p.rotation_euler=(0,0,s*a*k*(1+.05*math.sin((u-d)*22)*math.exp(-max(0,u-d-.4)*6)))
         k=ex(u,.36,.6); FLI.data.energy=16*k; FLF.data.energy=34*k; setemis(fe,7*k)
         dz=mh.walk(E_,u*5.6+.5,1,head=.0); E_.root.location=(-1.15+1.0*u,.55,dz); E_.root.rotation_euler=(0,0,-math.pi/2+.35)
         look(Vector((-.05+.12*u,-1.95,1.42))+hand(t,.008),(-.02,2.3,1.22),24)
@@ -72,7 +72,7 @@ elif S_=='lift':
     world('qwantani_night_puresky',.05,1.0,.05); mb=tex('marble_tiles',2.6,(.85,.80,.74),.3,.45); wd=tex('wood_cabinet_worn_long',2.4,(.65,.42,.30),.4,.7); st=principled('steel',(.62,.60,.56),.22,1); br=principled('br',(.85,.58,.22),.22,1)
     box('f',8,10,.1,mb,(0,0,-.05)); Y=2.2
     for s in (-1,1): box('w',3,.3,4,mb,(s*2.3,Y+.15,2),bev=.01); box('fr',.12,.38,2.45,br,(s*.82,Y+.1,1.22),bev=.01)
-    box('w',1.6,.3,4.8,mb,(0,Y+.15,4.95)); [box('w',3,.3,3,mb,(s*2.3,Y+.15,5.4)) for s in (-1,1)]; box('fr',1.76,.38,.12,br,(0,Y+.1,2.5),bev=.01); lit=emis('lit',(1,.45,.08),0); cyl('ar',.055,.02,lit,(1.12,Y-.02,1.15),None,(math.pi/2,0,0)); text('8',.17,emis('nu',(1,.25,.05),8),(0,Y-.06,2.68),(math.pi/2,0,0))
+    box('w',1.6,.3,4.8,mb,(0,Y+.15,4.95)); [box('w',3,.3,3,mb,(s*2.3,Y+.15,5.5)) for s in (-1,1)]; box('fr',1.76,.38,.12,br,(0,Y+.1,2.5),bev=.01); lit=emis('lit',(1,.45,.08),0); cyl('ar',.055,.02,lit,(1.12,Y-.02,1.15),None,(math.pi/2,0,0)); text('8',.17,emis('nu',(1,.25,.05),8),(0,Y-.06,2.68),(math.pi/2,0,0))
     for s in (-1,1): box('cw',.06,1.7,2.5,wd,(s*.95,Y+1.15,1.25))
     box('cb',1.9,.06,2.5,wd,(0,Y+2.0,1.25)); box('cc',1.9,1.7,.05,principled('cc',(.8,.78,.7),.5),(0,Y+1.15,2.5)); box('cf',1.9,1.7,.02,mb,(0,Y+1.15,.01)); LI=aim((0,Y+1.1,2.42),(0,Y+1,0),1.2,1.1,(1,.84,.6),46); D_=[box('dr',.80,.05,2.42,st,(s*.4,Y+.12,1.22),bev=.004) for s in (-1,1)]
     def scare(H,q,i): H.stand(arm=.6,elbow=.4,lean=-.10); [H.rot('upperarm01'+sd,('Y',-g*.7),('X',1.0)) or H.rot('lowerarm01'+sd,('X',1.55),('Z',g*.45)) for sd,g in(('.L',1),('.R',-1))]
@@ -81,11 +81,11 @@ elif S_=='lift':
     for o in M1('potted_plant_02'): inst(o,(-1.75,1.6,0),.4,1.3)
     E_=mh.doorman(col); aim((-2.4,-1.8,3),(0,1.5,1),1.4,1.4,(1,.78,.55),120); aim((2.4,-1,3),(0,1.5,1.2),1,1,(.7,.8,1),45); setup(3,40)
     def pose(t):
-        u=t-23.3; op=ex(u,.16,.60)
+        u=t-tl.SH['lift'][0]; op=ex(u,.16,.60)
         for s,o in zip((-1,1),D_): o.location.x=s*(.4+.80*op)
         LI.data.energy=46*(1 if op>.02 else .0); setemis(lit,14*(u<.5))
         j=ex(u,.50,.68); A_.stand(arm=lerp(.8,.6,j),elbow=.15,lean=-.02-.10*j,head=.05*j)
-        for sd,g in(('.L',1),('.R',-1)): A_.rot('upperarm01'+sd,('Y',-g*.75),('X',1.05*j)); A_.rot('lowerarm01'+sd,('X',.15+1.5*j),('Z',g*.45*j))
+        for sd,g in(('.L',1),('.R',-1)): A_.rot('upperarm01'+sd,('Y',-g*.68),('X',.05+.60*j)); A_.rot('lowerarm01'+sd,('X',-.27+2.1*j),('Z',g*.75*j))
         A_.root.location.z=.02+.07*math.sin(math.pi*min(1,max(0,(u-.5)/.25)))
         dz=mh.walk(E_,u*5.6+2,1); E_.root.location=(-1.35+1.0*u,.75,dz); E_.root.rotation_euler=(0,0,-math.pi/2)
         look(Vector((.10,-2.6+.1*u,1.42))+hand(t,.008),(.02,2.2,1.30),27)
@@ -119,7 +119,7 @@ elif S_=='vault':
     K_=[aim((-2.6,-2.6,3.6),(0,1,1.4),1.5,1.5,(.75,.85,1),150),aim((2.8,-1.6,3.4),(0,1,1.4),1,1.4,(1,.8,.6),80)]
     E_=mh.doorman(col); setup(4,40)
     def pose(t):
-        u=t-24.7; op=ex(u,.35,1.05); SP.rotation_euler=(0,-5*ex(u,-.1,.45),0); VD.rotation_euler=(0,0,-1.75*op); GL.data.energy=330*op; GF.data.energy=110*op; on=u>1.15; bl=(.5+.5*math.sin((u-1.15)*13)) if on else 0
+        u=t-tl.SH['vault'][0]; op=ex(u,.35,1.05); SP.rotation_euler=(0,-5*ex(u,-.1,.45),0); VD.rotation_euler=(0,0,-1.75*op); GL.data.energy=330*op; GF.data.energy=110*op; on=u>1.15; bl=(.5+.5*math.sin((u-1.15)*13)) if on else 0
         setemis(al,30*bl); [setattr(q.data,'energy',900*bl) for q in RL]; [setattr(q.data,'energy',e*(1-.65*on)) for q,e in zip(K_,(150,80))]
         E_.stand(arm=.78,elbow=.2,head=.05); b=ex(u,1.25,1.5); back=ex(u,1.75,3.1)
         dz=mh.walk(E_,-(u-1.75)*7,1,lean=.02) if u>1.75 else 0

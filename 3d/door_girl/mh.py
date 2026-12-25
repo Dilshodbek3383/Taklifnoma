@@ -139,7 +139,8 @@ def elara(col,**k):
     return Human(col,parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'long01',dict(hair=True,rough=.38,tint=(1.6,1.1,.9),flat=(.115,.045,.020)))]+FACE,height=.25,ideal=1,**k)
 def doorman(col,**k):
     jk=dict(tint=(9.5,5.6,.62),rough=.78,sat=.12); jn=dict(rough=.85,val=.5,sat=.7)
-    return Human(col,sex='male',skin='young_caucasian_male/young_caucasian_male',parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'short02',dict(hair=True,rough=.5,tint=(.9,.68,.5)))]+FACE,height=.15,ideal=.7,**k)
+    H=Human(col,sex='male',skin='young_caucasian_male/young_caucasian_male',parts=[(P_+'male_casualsuit05',dict(jk,legs=jn)),(P_+'shoes05',dict(rough=.5)),(HR+'short02',dict(hair=True,rough=.5,tint=(.9,.68,.5)))]+FACE,height=.15,ideal=.7,**k)
+    H.fwd=1; strands(H); return H
 SK={'f':['young_caucasian_female/young_caucasian_female','young_african_female/young_african_female','young_asian_female/young_asian_female','middleage_caucasian_female/middleage_caucasian_female'],'m':['young_caucasian_male/young_caucasian_male','young_african_male/young_african_male','young_asian_male/young_asian_male','middleage_caucasian_male/middleage_caucasian_male']}
 TI=[(1,1,1),(.5,.6,1.3),(1.7,.9,.5),(.45,.45,.5),(1.3,1.2,1.0),(.6,1.1,.7),(1.8,.5,.5),(1.1,1.1,1.5)]
 def extra(col,i,poser=None):
@@ -167,3 +168,32 @@ def cheer(H,q,i):
         for sd,g in(('.L',1),('.R',-1)): H.rot('upperarm01'+sd,('Y',g*1.0)); H.rot('lowerarm01'+sd,('Y',g*.5))
     elif a==2:    # hands to the mouth
         for sd,g in(('.L',1),('.R',-1)): H.rot('upperarm01'+sd,('Y',-g*.7),('X',.75)); H.rot('lowerarm01'+sd,('X',1.7),('Z',g*.6))
+def face(H,blink=0,brow=0,look=(0,0),mouth=0,lid=float(os.environ.get('LID','.5'))):
+    for sd in('.L','.R'):
+        H.rot('orbicularis03'+sd,('X',-lid*blink)); H.rot('orbicularis04'+sd,('X',.12*blink)); H.rot('eye'+sd,('X',look[1]),('Z',look[0])); H.rot('oculi01'+sd,('X',-.35*brow)); H.rot('oculi02'+sd,('X',-.25*brow))
+    H.rot('jaw',('X',-.2*mouth))
+def strands(H,n=15000,seed=5):
+    "real hair strands grown over the hair cap mesh, bound to the head bone"
+    cap=next(o for o in H.objs if 'short' in o.name or 'long' in o.name); me=cap.data; r=np.random.default_rng(seed)
+    co=np.array([v.co for v in me.vertices]); me.calc_loop_triangles(); T=np.array([t.vertices for t in me.loop_triangles]); A,B,C_=co[T[:,0]],co[T[:,1]],co[T[:,2]]; cr=np.cross(B-A,C_-A); ar=np.linalg.norm(cr,axis=1); N=cr/np.maximum(ar,1e-9)[:,None]
+    c=(co.max(0)+co.min(0))/2; h=co[:,2].max()-co[:,2].min(); out=((A+B+C_)/3-c); N*=np.sign((N*out).sum(1))[:,None]; w=ar*((A+B+C_)[:,2]/3>co[:,2].min()+.10*h)
+    t=r.choice(len(T),n,p=w/w.sum()); u=np.sqrt(r.random(n)); v=r.random(n); P=A[t]*(1-u)[:,None]+B[t]*(u*(1-v))[:,None]+C_[t]*(u*v)[:,None]; nn=N[t]
+    fr=np.array([0,1.,0]) if H.fwd>0 else np.array([0,-1.,0]); crown=np.array([c[0]+.012,c[1]-fr[1]*.035,co[:,2].max()]); d=P-crown; d-=nn*(d*nn).sum(1)[:,None]; d/=np.linalg.norm(d,axis=1)[:,None]+1e-6
+    top=np.clip((P[:,2]-c[2])/(co[:,2].max()-c[2]),0,1); side=np.array([1.,0,0]); d=d+.55*top[:,None]*side+.25*fr*top[:,None]
+    cl=r.standard_normal((260,3)); k=np.argmin(((P[:,None,::1]-P[r.integers(0,n,260)][None])**2).sum(2),1) if n<=20000 else r.integers(0,260,n); jit=cl[k]*.30+r.standard_normal((n,3))*.16; d=d+jit; d-=nn*np.minimum(0,(d*nn).sum(1))[:,None]; d/=np.linalg.norm(d,axis=1)[:,None]
+    L=(.018+.030*top)*r.uniform(.75,1.2,n); K=6; X=np.zeros((n,K,3))
+    lift=.30+.55*top*r.uniform(.5,1.2,n)
+    for j in range(K): s=j/(K-1); X[:,j]=P-nn*.007+(d*(L*s)[:,None])+nn*(L*lift*(s-.75*s*s)+.004*s)[:,None]; X[:,j,2]-=.35*L*s*s
+    hc=bpy.data.hair_curves.new('hair'); hc.add_curves([K]*n); hc.points.foreach_set('position',X.ravel().astype('f4')); ra=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT'); ra.data.foreach_set('value',np.tile(np.linspace(1,.25,K),n).astype('f4')*.00011)
+    o=bpy.data.objects.new('hair',hc); H.col.objects.link(o); m=bpy.data.materials.new('hairm'); m.use_nodes=True; nt=m.node_tree; b=nt.nodes.new('ShaderNodeBsdfHairPrincipled'); b.parametrization='MELANIN'
+    for kx,vx in (('Melanin',.80),('Melanin Redness',.55),('Roughness',.32),('Radial Roughness',.42),('Random Color',.25),('Random Roughness',.2)):
+        if kx in b.inputs: b.inputs[kx].default_value=vx
+    nt.links.new(b.outputs[0],next(q for q in nt.nodes if q.type=='OUTPUT_MATERIAL').inputs[0]); hc.materials.append(m)
+    pb=H.rig.data.bones['head']; o.parent=H.rig; o.parent_type='BONE'; o.parent_bone='head'; o.matrix_parent_inverse=(Matrix.Translation((0,pb.length,0))).inverted()@pb.matrix_local.inverted()   # rest pose = mesh space
+    for v in me.vertices: v.co=Vector(np.array(v.co)-.0065*np.array(v.co-Vector(c))/np.linalg.norm(np.array(v.co)-c))
+    for mt in me.materials:
+        b=next((q for q in mt.node_tree.nodes if q.type=='BSDF_PRINCIPLED'),None)
+        if b:
+            for l in list(b.inputs['Base Color'].links): mt.node_tree.links.remove(l)
+            b.inputs['Base Color'].default_value=(.018,.010,.006,1); b.inputs['Roughness'].default_value=.8
+    H.hair=o; return o
