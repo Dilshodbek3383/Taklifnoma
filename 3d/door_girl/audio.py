@@ -16,10 +16,11 @@ def vo(n,t,g=1,rv=.06,rate=1,pan=0,duck=True):
 for n,t in dict(n1=.35,n2=4.8,n3=7.55,n3b=9.0,n4=11.4,n5=18.6,n5b=19.75,n6=22.15,n6b=23.45,n6c=24.85,n6d=26.3,n7=28.3,n8=31.4,n8b=33.2,n9=37.1,n10=38.15).items(): vo(n,t)
 def huss(t,g=.5,n=8):
     for i in range(n): vo(f'h{i}',t+rng.uniform(0,.05),g/ n**.5*1.3,.5,rng.choice([.94,1,1.06]),rng.uniform(-.8,.8),False)
-for t in (3.38,3.76,4.14): huss(t,.5)
-for t in (13.0,13.42,13.84): huss(t,.75)
-huss(29.6,.6)
-for i in range(8): vo(f'l{i}',29.75+rng.uniform(0,.35),.32,.35,1,rng.uniform(-.8,.8),False)
+def meme(t,g=1.25,v=0): vo(f'x{v}',t,g,.0,1,0,False)          # one dry voice, very close
+def crowd(t,g=.7,rv=.55):
+    for i in range(8): vo(f'x{i}',t+rng.uniform(0,.025),g/8**.5*1.3,rv,rng.choice([.97,1,1.03]),rng.uniform(-.8,.8),False)
+meme(3.42); meme(12.86); crowd(13.52,1.0); meme(13.52,.7); meme(29.55,1.1); crowd(29.55,.45,.05)
+for i in range(8): vo(f'l{i}',30.3+rng.uniform(0,.35),.32,.35,1,rng.uniform(-.8,.8),False)
 def ding(t,g=.35):
     for f,o in((880,0),(698.5,.42)):
         q=T(1.6); put(sum(a*np.sin(2*np.pi*f*m*q)*np.exp(-q*k) for m,a,k in((1,1,3.2),(2.0,.35,5),(3.01,.18,8),(5.2,.06,14)))*np.minimum(1,q/.003),t+o,g*.5,0,.25)
